@@ -1,0 +1,182 @@
+---
+import Icons from '../components/Icons.astro';
+import { PURCHASE_URL, REFUND_URL, SUPPORT_EMAIL, SUPPORT_MAILTO } from '../config/site';
+
+interface Props {
+  title: string;
+  description: string;
+  keywords?: string;
+  image?: string;
+  imageAlt?: string;
+  imageWidth?: number;
+  imageHeight?: number;
+}
+
+const {
+  title,
+  description,
+  keywords = 'CF辅助,CF生化辅助,CF外挂,穿越火线辅助,CF生化外挂,CF透视,CF辅助工具',
+  image = '/images/20261022-161619-620.webp',
+  imageAlt = 'CF辅助工具生化模式实战画面与游戏内功能面板',
+  imageWidth = 1600,
+  imageHeight = 900,
+} = Astro.props;
+
+const siteURL = Astro.site ?? new URL('https://cfamg.cn');
+const canonicalURL = new URL(Astro.url.pathname, siteURL);
+const ogImageURL = new URL(image, siteURL);
+const imageType = image.endsWith('.webp') ? 'image/webp' : image.endsWith('.png') ? 'image/png' : 'image/jpeg';
+const buildYear = new Date().getFullYear();
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <link rel="canonical" href={canonicalURL} />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:image" content={ogImageURL} />
+    <meta property="og:image:type" content={imageType} />
+    <meta property="og:image:width" content={imageWidth} />
+    <meta property="og:image:height" content={imageHeight} />
+    <meta property="og:image:alt" content={imageAlt} />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageURL} />
+    <meta name="twitter:image:alt" content={imageAlt} />
+
+    <link rel="stylesheet" href="/src/styles/global.css" />
+
+    <!-- 客服深度美化样式 -->
+    <style is:global>
+      #chat-toriri-widget-root {
+        --ct-brand: #d4ff00;
+        --ct-brand-hover: #c4ef00;
+        --ct-bubble-bg: #d4ff00;
+        --ct-bubble-color: #0a0a0a;
+        --ct-bubble-shadow: 0 8px 32px rgba(212, 255, 0, 0.4);
+        --ct-bubble-shadow-hover: 0 12px 48px rgba(212, 255, 0, 0.6);
+        --ct-panel-bg: #141414;
+        --ct-panel-radius: 16px;
+        --ct-panel-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        --ct-header-bg: #0a0a0a;
+        --ct-header-text: #ffffff;
+        --ct-header-sub-text: rgba(255, 255, 255, 0.6);
+        --ct-header-border: 1px solid rgba(255, 255, 255, 0.1);
+        --ct-body-bg: #1a1a1a;
+        --ct-muted: rgba(255, 255, 255, 0.5);
+        --ct-self-bubble: #d4ff00;
+        --ct-self-bubble-text: #0a0a0a;
+        --ct-agent-bubble: rgba(255, 255, 255, 0.08);
+        --ct-agent-bubble-text: #ffffff;
+        --ct-agent-bubble-border: 1px solid rgba(255, 255, 255, 0.1);
+        --ct-faq-bg: rgba(212, 255, 0, 0.1);
+        --ct-faq-text: #d4ff00;
+        --ct-faq-border: 1px solid rgba(212, 255, 0, 0.2);
+        --ct-faq-hover-bg: rgba(212, 255, 0, 0.15);
+        --ct-input-bg: #0a0a0a;
+        --ct-input-border-top: 1px solid rgba(255, 255, 255, 0.1);
+        --ct-textarea-bg: rgba(255, 255, 255, 0.05);
+        --ct-textarea-focus-bg: rgba(255, 255, 255, 0.08);
+        --ct-textarea-text: #ffffff;
+        --ct-textarea-border: 1px solid rgba(255, 255, 255, 0.1);
+        --ct-textarea-focus: #d4ff00;
+        --ct-send-bg: #d4ff00;
+        --ct-send-hover-bg: #c4ef00;
+        --ct-send-color: #0a0a0a;
+        --ct-send-disabled-bg: rgba(212, 255, 0, 0.3);
+        --ct-send-disabled-color: rgba(10, 10, 10, 0.5);
+        --ct-attach-color: rgba(255, 255, 255, 0.6);
+        --ct-attach-hover-bg: rgba(212, 255, 0, 0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 导航 -->
+    <nav class="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-lg border-b border-white/10">
+      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
+        <a href="/" class="text-xl font-bold">CF<span class="text-neon">辅助工具</span></a>
+        <div class="hidden md:flex items-center gap-8">
+          <a href="/#features" class="text-sm text-white/60 hover:text-white transition-colors">功能</a>
+          <a href="/features" class="text-sm text-white/60 hover:text-white transition-colors">完整功能</a>
+          <a href="/pricing" class="text-sm text-white/60 hover:text-white transition-colors">价格</a>
+          <a href="/download" class="text-sm text-white/60 hover:text-white transition-colors">下载</a>
+          <a href="/faq" class="text-sm text-white/60 hover:text-white transition-colors">FAQ</a>
+          <a href={PURCHASE_URL} target="_blank" rel="noopener noreferrer" class="btn-primary text-sm">立即购买</a>
+        </div>
+      </div>
+    </nav>
+
+    <Icons />
+
+    <slot />
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-16 px-6">
+      <div class="max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+          <div>
+            <h3 class="text-xl font-bold mb-4">CF<span class="text-neon">辅助工具</span></h3>
+            <p class="text-white/60 text-sm">专业稳定的CF游戏辅助<br/>21项功能 · 全模式支持</p>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">产品</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+              <li><a href="/features" class="hover:text-white transition-colors">功能列表</a></li>
+              <li><a href="/pricing" class="hover:text-white transition-colors">价格方案</a></li>
+              <li><a href="/download" class="hover:text-white transition-colors">下载</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">支持</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+              <li><a href="/faq" class="hover:text-white transition-colors">常见问题</a></li>
+              <li><a href="/refund" class="hover:text-white transition-colors">退款政策</a></li>
+              <li><a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">申请退款</a></li>
+              <li><a href={SUPPORT_MAILTO} class="hover:text-white transition-colors">发送邮件</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-semibold mb-4">联系</h4>
+            <ul class="space-y-2 text-sm text-white/60">
+              <li><a href={SUPPORT_MAILTO} class="hover:text-white transition-colors">邮箱: {SUPPORT_EMAIL}</a></li>
+              <li>在线客服：网页右下角</li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-white/10 pt-8 text-center text-sm text-white/40">
+          <p class="mb-2">&copy; <span data-current-year>{buildYear}</span> CF辅助工具. 保留所有权利.</p>
+          <p>使用本工具需遵守相关法律法规，请合理使用。</p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (() => {
+        const updateCurrentYear = () => {
+          const year = String(new Date().getFullYear());
+          document.querySelectorAll('[data-current-year]').forEach((element) => {
+            element.textContent = year;
+          });
+        };
+
+        updateCurrentYear();
+        window.setInterval(updateCurrentYear, 60_000);
+      })();
+    </script>
+    <script async src="https://chat.toriri.io/widget.js" data-product="cf"></script>
+  </body>
+</html>

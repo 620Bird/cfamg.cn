@@ -1,0 +1,360 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import { REFUND_URL, SUPPORT_EMAIL, SUPPORT_MAILTO } from '../config/site';
+---
+
+<Layout
+  title="CF外挂FAQ_CF辅助常见问题_CF生化外挂使用教程"
+  description="CF外挂和CF辅助工具常见问题解答，包括CF生化外挂安全性、使用方法、退款政策、技术支持等。详细解答用户最关心的问题。"
+  keywords="CF外挂FAQ,CF辅助常见问题,CF生化外挂FAQ,CF外挂安全吗,CF辅助使用教程,CF生化辅助教程"
+  image="/images/faq-support.jpg"
+  imageAlt="用户通过笔记本电脑查看帮助文档并联系在线客服，展示CF辅助常见问题解答场景"
+>
+  <!-- Hero -->
+  <section class="section-padding pt-32 relative overflow-hidden">
+    <!-- 装饰性背景 -->
+    <div class="absolute top-0 right-0 w-96 h-96 opacity-10">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+        <circle cx="200" cy="200" r="150" fill="none" stroke="#d4ff00" stroke-width="2" opacity="0.4"/>
+        <circle cx="200" cy="200" r="100" fill="none" stroke="#d4ff00" stroke-width="2" opacity="0.3"/>
+        <circle cx="200" cy="200" r="50" fill="#d4ff00" opacity="0.2"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+      <div class="text-center lg:text-left">
+        <div class="mb-6 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/70">
+          24小时在线支持
+        </div>
+        <h1 class="mb-6 text-5xl font-black tracking-tight md:text-7xl">
+          <span class="gradient-text">常见问题</span>
+        </h1>
+        <p class="mx-auto max-w-3xl text-xl text-white/60 lg:mx-0">
+          解答你最关心的问题，帮助你更好地了解和使用我们的产品
+        </p>
+      </div>
+      <EditorialImage
+        src="/images/faq-support.jpg"
+        alt="用户通过笔记本电脑查看帮助文档并联系在线客服，展示CF辅助常见问题解答场景"
+        caption="使用指南 · 在线支持"
+        priority
+      />
+    </div>
+  </section>
+
+  <!-- FAQ分类 -->
+  <section class="section-padding">
+    <div class="max-w-4xl mx-auto">
+      <!-- 关于安全 -->
+      <div class="mb-16">
+        <h2 class="text-3xl font-bold mb-8">关于安全</h2>
+        <div class="space-y-4">
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">使用辅助会被封号吗？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <p>
+                我们采用多重防护机制，最大程度降低风险。但必须诚实告知：使用任何游戏辅助工具都存在一定风险，我们无法做到100%保证不被封号。
+              </p>
+              <p>
+                正因如此，我们提供<span class="text-[#d4ff00] font-semibold">3小时退款申请窗口</span>。如果你担心风险，可以先购买天卡，不满意可在3小时内通过平台提交退款申请。
+              </p>
+              <p class="text-sm">
+                数据参考：我们已稳定运行1000+天，服务10,000+用户，退款率低于2%，这说明绝大多数用户对稳定性满意。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">软件安全吗？会不会有病毒？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <p>
+                我们的软件已通过VirusTotal等多家安全机构检测，不含任何病毒、木马或恶意代码。
+              </p>
+              <p>
+                部分杀毒软件可能会误报，这是游戏辅助工具的常见现象。因为辅助工具需要读取游戏内存，杀毒软件会认为这是可疑行为。
+              </p>
+              <p class="text-sm">
+                建议：运行前将exe添加到杀毒软件白名单，或临时关闭杀毒软件。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">会不会盗取我的账号？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <p>
+                绝对不会。我们的软件不会收集、存储或上传任何用户账号信息。软件仅在本地运行，不会连接到可疑服务器。
+              </p>
+              <p>
+                你可以通过防火墙监控软件的网络连接，验证我们的承诺。我们珍惜每一位用户的信任，不会做任何损害用户利益的事情。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 关于功能 -->
+      <div class="mb-16">
+        <h2 class="text-3xl font-bold mb-8">关于功能</h2>
+        <div class="space-y-4">
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">支持哪些游戏模式？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <p>
+                我们的工具支持CF游戏的<span class="text-[#d4ff00]">所有模式</span>，包括但不限于：
+              </p>
+              <ul class="space-y-2 ml-4">
+                <li>• 生化模式（主打优化，功能最完善）</li>
+                <li>• 团队竞技模式</li>
+                <li>• 爆破模式</li>
+                <li>• 挑战模式（PVE）</li>
+                <li>• 幽灵模式</li>
+                <li>• 其他所有模式</li>
+              </ul>
+              <p class="text-sm">
+                所有21项功能在各个模式中均可使用，无需切换配置。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">可以自定义功能开关吗？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                可以。软件提供完整的功能开关面板，你可以根据需要自由开启或关闭任意功能。每项功能都可以独立控制，互不影响。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">游戏更新后还能用吗？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <p>
+                我们会在游戏版本更新后<span class="text-[#d4ff00]">快速适配</span>，通常在游戏更新后2-6小时内完成新版本发布。
+              </p>
+              <p>
+                软件支持自动更新，你只需重启软件即可获取最新版本。我们有专门的技术团队24小时监控游戏更新，确保及时跟进。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">笔记本电脑可以用吗？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                可以。只要你的笔记本能流畅运行CF游戏，就能使用我们的辅助工具。软件对配置要求不高，不会影响游戏性能。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 关于购买 -->
+      <div class="mb-16">
+        <h2 class="text-3xl font-bold mb-8">关于购买</h2>
+        <div class="space-y-4">
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">软件的完整使用流程是什么？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <ol class="space-y-2 ml-4">
+                <li>1. 下载软件</li>
+                <li>2. 在网站上购买卡密</li>
+                <li>3. 把下载的软件压缩包中的exe文件解压到桌面</li>
+                <li>4. 运行软件</li>
+                <li>5. 粘贴购买的卡密</li>
+                <li>6. 点击登录</li>
+                <li>7. 上游戏使用</li>
+              </ol>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">如何购买？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <p>购买流程非常简单：</p>
+              <ol class="space-y-2 ml-4">
+                <li>1. 选择适合的套餐</li>
+                <li>2. 点击"立即购买"按钮</li>
+                <li>3. 选择支付方式（支持微信、支付宝、QQ钱包）</li>
+                <li>4. 完成支付</li>
+                <li>5. 支付成功后获得卡密，请及时保存</li>
+              </ol>
+              <p>全程不超过3分钟，购买后立即可用。</p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">支持哪些支付方式？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                我们支持以下支付方式：<br/>
+                • 微信支付<br/>
+                • 支付宝<br/>
+                • QQ钱包<br/>
+                所有支付方式均安全可靠，由第三方支付平台担保。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">卡密可以换绑电脑吗？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                卡密绑定后暂不支持换绑。一个卡密只能绑定一台电脑使用。如需在多台电脑使用，请购买多个卡密。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">购买后多久能用？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                支付成功后立即获得卡密。下载软件，把压缩包中的exe文件解压到桌面，运行软件后粘贴卡密并点击登录即可使用。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 关于退款 -->
+      <div class="mb-16">
+        <h2 class="text-3xl font-bold mb-8">关于退款</h2>
+        <div class="space-y-4">
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">如何申请退款？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <p>
+                购买后3小时内，如果对产品不满意，可以提交<span class="text-[#d4ff00]">退款申请</span>，由平台审核处理。
+              </p>
+              <p>退款步骤：</p>
+              <ol class="space-y-2 ml-4">
+                <li>1. 打开 <a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="text-[#d4ff00] hover:text-white transition-colors">570ka退款页面</a></li>
+                <li>2. 输入订单号</li>
+                <li>3. 填写联系方式与退款原因</li>
+                <li>4. 提交退款申请</li>
+                <li>5. 等待平台审核，审核期通常约24小时</li>
+                <li>6. 审核通过后，款项原路退回支付账户</li>
+              </ol>
+              <p class="text-sm">
+                退款申请统一由570ka平台审核，具体结果与到账时间以平台处理进度为准。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">超过3小时还能退款吗？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                超过3小时后，是否受理以平台审核结果为准。如遇软件无法使用、功能失效等问题，也可以在退款页面说明具体情况后提交，由平台审核处理。<br/><br/>
+                可先下载软件并查看使用流程，确认系统兼容后再购买卡密。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">退款会扣手续费吗？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                退款是否通过、退款金额及到账时间以平台审核结果为准。审核通过后，款项会按原支付路径退回。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 关于售后 -->
+      <div class="mb-16">
+        <h2 class="text-3xl font-bold mb-8">关于售后</h2>
+        <div class="space-y-4">
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">如何联系客服？</summary>
+            <div class="mt-4 text-white/60 space-y-3">
+              <p>我们提供以下客服渠道：</p>
+              <ul class="space-y-2 ml-4">
+                <li>• <span class="text-[#d4ff00]">在线客服</span>：点击网页右下角的客服按钮</li>
+                <li>• 邮箱：<a href={SUPPORT_MAILTO} class="text-[#d4ff00] hover:text-white transition-colors">{SUPPORT_EMAIL}</a></li>
+              </ul>
+              <p>
+                客服工作时间：24小时在线<br/>
+                在线客服和邮箱均可联系，具体响应时间以实际处理进度为准。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">遇到问题怎么办？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                如果遇到任何使用问题，请第一时间联系客服。我们的技术团队会帮你快速解决问题。常见问题通常在5-10分钟内解决。<br/><br/>
+                对于复杂问题，我们支持远程协助，一对一帮你解决。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">卡密到期后数据会保留吗？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                软件配置会保留，但功能将无法使用。续费后可以继续使用，所有配置自动恢复。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- 其他问题 -->
+      <div>
+        <h2 class="text-3xl font-bold mb-8">其他问题</h2>
+        <div class="space-y-4">
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">你们和官方有关系吗？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                没有任何关系。我们是独立的第三方开发团队，与CF游戏官方没有任何合作或关联。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">为什么比其他家便宜？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                我们相信薄利多销。通过合理的定价吸引更多用户，而不是通过高价获取暴利。我们的目标是让更多玩家能够负担得起专业的辅助工具。
+              </p>
+            </div>
+          </details>
+
+          <details class="card">
+            <summary class="font-semibold cursor-pointer text-lg">你们会一直运营下去吗？</summary>
+            <div class="mt-4 text-white/60">
+              <p>
+                我们已经稳定运营1000+天，服务10,000+用户。只要有用户需要，我们就会持续运营和维护。我们有专业的技术团队和完善的运营体系，会对每一位用户负责。
+              </p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding bg-white/5">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl md:text-6xl font-black mb-8">
+        还有其他问题？
+      </h2>
+      <p class="text-xl text-white/60 mb-12">
+        联系我们的24小时在线客服，随时为你解答
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href={SUPPORT_MAILTO} class="btn-primary text-lg px-12">
+          发送邮件
+        </a>
+        <a href="/download" class="btn-secondary text-lg px-12">
+          下载软件
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

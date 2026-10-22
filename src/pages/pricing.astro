@@ -1,0 +1,394 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import { PLAN_URLS, REFUND_URL } from '../config/site';
+---
+
+<Layout
+  title="CF外挂价格_CF辅助多少钱_CF生化辅助套餐 | 周卡仅¥20"
+  description="CF外挂和CF辅助工具套餐价格：天卡¥10、周卡¥20（购买推荐）、月卡¥50、年卡¥120。所有套餐包含21项专业功能，支持CF生化外挂、透视、锁血等，购买后3小时内可提交退款申请。"
+  keywords="CF外挂价格,CF辅助多少钱,CF辅助套餐,CF生化外挂价格,CF生化辅助价格,CF外挂购买,穿越火线辅助价格"
+  image="/images/pricing-premium.jpg"
+  imageAlt="紫蓝色霓虹灯下的高性能笔记本电脑，表现CF辅助套餐与高级功能权益"
+>
+  <!-- Hero -->
+  <section class="section-padding pt-32 relative overflow-hidden">
+    <!-- 装饰性图形 -->
+    <div class="absolute top-0 left-0 w-full h-48 opacity-10">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200">
+        <circle cx="200" cy="100" r="80" fill="#d4ff00" opacity="0.4"/>
+        <circle cx="500" cy="100" r="60" fill="#d4ff00" opacity="0.3"/>
+        <circle cx="800" cy="100" r="80" fill="#d4ff00" opacity="0.4"/>
+        <circle cx="1100" cy="100" r="60" fill="#d4ff00" opacity="0.3"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+      <div class="text-center lg:text-left">
+        <div class="mb-6 inline-flex rounded-full border border-[#d4ff00]/20 bg-[#d4ff00]/10 px-4 py-2 text-sm text-[#d4ff00]">
+          全部套餐 · 21项功能
+        </div>
+        <h1 class="mb-6 text-5xl font-black tracking-tight md:text-7xl">
+          <span class="gradient-text">价格方案</span>
+        </h1>
+        <p class="mx-auto max-w-3xl text-xl text-white/60 lg:mx-0">
+          选择适合你的套餐，所有套餐均包含全部21项专业功能。<br/>
+          不满意？购买后3小时内可提交退款申请。
+        </p>
+      </div>
+      <EditorialImage
+        src="/images/pricing-premium.jpg"
+        alt="紫蓝色霓虹灯下的高性能笔记本电脑，表现CF辅助套餐与高级功能权益"
+        caption="高性能桌面 · 套餐权益"
+        priority
+      />
+    </div>
+  </section>
+
+  <!-- 价格卡片 -->
+  <section class="py-12 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid md:grid-cols-4 gap-6">
+        <!-- 天卡 -->
+        <div class="card">
+          <div class="text-center">
+            <div class="text-sm text-white/40 mb-2">天卡</div>
+            <div class="text-6xl font-black mb-4">¥10</div>
+            <div class="text-white/60 text-sm mb-2">1天有效期</div>
+            <div class="text-[#d4ff00] text-xs mb-6">日均¥10</div>
+
+            <a href={PLAN_URLS.day} target="_blank" rel="noopener noreferrer" class="btn-secondary w-full block mb-8">
+              购买天卡
+            </a>
+
+            <div class="text-left space-y-3 text-sm mb-6">
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">全部21项功能</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">支持所有模式</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">稳定防封组件</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">在线客服 + 邮箱支持</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">3小时退款保障</span>
+              </div>
+            </div>
+
+            <div class="text-xs text-white/40 pt-4 border-t border-white/10">
+              适合短期使用用户
+            </div>
+          </div>
+        </div>
+
+        <!-- 周卡 -->
+        <div class="card border-2 border-[#d4ff00] relative">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 bg-[#d4ff00] text-black text-xs font-bold px-4 py-1 rounded-full">
+            购买推荐
+          </div>
+          <div class="text-center">
+            <div class="text-sm text-white/40 mb-2">周卡</div>
+            <div class="text-6xl font-black mb-4">¥20</div>
+            <div class="text-white/60 text-sm mb-2">7天有效期</div>
+            <div class="text-[#d4ff00] text-xs mb-6">日均¥2.9</div>
+
+            <a href={PLAN_URLS.week} target="_blank" rel="noopener noreferrer" class="btn-primary w-full block mb-8">
+              购买周卡
+            </a>
+
+            <div class="text-left space-y-3 text-sm mb-6">
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">全部21项功能</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">支持所有模式</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">稳定防封组件</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">在线客服 + 邮箱支持</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">3小时退款保障</span>
+              </div>
+            </div>
+
+            <div class="text-xs text-white/40 pt-4 border-t border-white/10">
+              适合短期冲分用户
+            </div>
+          </div>
+        </div>
+
+        <!-- 月卡 -->
+        <div class="card">
+          <div class="text-center">
+            <div class="text-sm text-white/40 mb-2">月卡</div>
+            <div class="text-6xl font-black mb-4">¥50</div>
+            <div class="text-white/60 text-sm mb-2">30天有效期</div>
+            <div class="text-[#d4ff00] text-xs mb-6">日均¥1.7</div>
+
+            <a href={PLAN_URLS.month} target="_blank" rel="noopener noreferrer" class="btn-secondary w-full block mb-8">
+              立即购买
+            </a>
+
+            <div class="text-left space-y-3 text-sm mb-6">
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">全部21项功能</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">支持所有模式</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">在线客服 + 邮箱支持</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">稳定防封组件</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">3小时退款保障</span>
+              </div>
+            </div>
+
+            <div class="text-xs text-white/40 pt-4 border-t border-white/10">
+              适合长期玩家
+            </div>
+          </div>
+        </div>
+
+        <!-- 年卡 -->
+        <div class="card">
+          <div class="text-center">
+            <div class="text-sm text-white/40 mb-2">年卡</div>
+            <div class="text-6xl font-black mb-4">¥120</div>
+            <div class="text-white/60 text-sm mb-2">365天有效期</div>
+            <div class="text-[#d4ff00] text-xs mb-6">日均¥0.33</div>
+
+            <a href={PLAN_URLS.year} target="_blank" rel="noopener noreferrer" class="btn-secondary w-full block mb-8">
+              购买年卡
+            </a>
+
+            <div class="text-left space-y-3 text-sm mb-6">
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">全部21项功能</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">支持所有模式</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">在线客服 + 邮箱支持</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">稳定防封组件</span>
+              </div>
+              <div class="flex items-start gap-2">
+                <svg class="w-5 h-5 text-[#d4ff00] flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                </svg>
+                <span class="text-white/60">3小时退款保障</span>
+              </div>
+            </div>
+
+            <div class="text-xs text-white/40 pt-4 border-t border-white/10">
+              适合长期玩家
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 详细对比 -->
+  <section class="section-padding bg-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-16 text-center">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">套餐详细对比</h2>
+        <p class="text-xl text-white/60">了解各套餐的具体差异</p>
+      </div>
+
+      <div class="card p-3 md:p-8">
+        <table class="compare-table w-full table-fixed text-xs md:text-sm">
+          <thead>
+            <tr class="border-b border-white/10">
+              <th class="text-left py-4 px-4 font-semibold">功能</th>
+              <th class="text-center py-4 px-4 font-semibold">天卡</th>
+              <th class="text-center py-4 px-4 font-semibold text-[#d4ff00]">周卡</th>
+              <th class="text-center py-4 px-4 font-semibold">月卡</th>
+              <th class="text-center py-4 px-4 font-semibold">年卡</th>
+            </tr>
+          </thead>
+          <tbody class="text-white/60">
+            <tr class="border-b border-white/10">
+              <td class="py-4 px-4">21项专业功能</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4 text-[#d4ff00]">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+            </tr>
+            <tr class="border-b border-white/10">
+              <td class="py-4 px-4">支持所有模式</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4 text-[#d4ff00]">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+            </tr>
+            <tr class="border-b border-white/10">
+              <td class="py-4 px-4">在线客服 + 邮箱支持</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4 text-[#d4ff00]">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+            </tr>
+            <tr class="border-b border-white/10">
+              <td class="py-4 px-4">稳定防封组件</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4 text-[#d4ff00]">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+            </tr>
+            <tr class="border-b border-white/10">
+              <td class="py-4 px-4">新功能优先使用</td>
+              <td class="text-center py-4 px-4">-</td>
+              <td class="text-center py-4 px-4">-</td>
+              <td class="text-center py-4 px-4">-</td>
+              <td class="text-center py-4 px-4">✓</td>
+            </tr>
+            <tr class="border-b border-white/10">
+              <td class="py-4 px-4">3小时退款保障</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4 text-[#d4ff00]">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+              <td class="text-center py-4 px-4">✓</td>
+            </tr>
+            <tr>
+              <td class="py-4 px-4 font-bold">日均价格</td>
+              <td class="text-center py-4 px-4">¥10</td>
+              <td class="text-center py-4 px-4 text-[#d4ff00] font-bold">¥2.9</td>
+              <td class="text-center py-4 px-4">¥1.7</td>
+              <td class="text-center py-4 px-4">¥0.33</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <style>
+    @media (max-width: 767px) {
+      .compare-table th,
+      .compare-table td {
+        padding-left: 0.3rem;
+        padding-right: 0.3rem;
+      }
+
+      .compare-table th:first-child,
+      .compare-table td:first-child {
+        width: 40%;
+      }
+    }
+  </style>
+
+  <!-- 退款保障 -->
+  <section class="section-padding">
+    <div class="max-w-4xl mx-auto">
+      <div class="card text-center p-12">
+        <svg class="w-20 h-20 mx-auto mb-6 text-[#d4ff00]"><use href="#icon-heart"/></svg>
+        <h2 class="text-3xl font-bold mb-4">3小时退款申请保障</h2>
+        <p class="text-white/60 mb-8 max-w-2xl mx-auto">
+          购买后3小时内，可前往570ka退款页面提交申请，填写订单号、联系方式和退款原因。<br/>
+          平台审核通常约24小时，审核通过后原路退回支付账户。
+        </p>
+        <div class="flex flex-col justify-center gap-4 sm:flex-row">
+          <a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="btn-primary">
+            前往平台申请退款
+          </a>
+          <a href="/refund" class="btn-secondary">
+            查看详细退款政策 →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding bg-white/5">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl md:text-6xl font-black mb-8">
+        选好套餐了吗？
+      </h2>
+      <p class="text-xl text-white/60 mb-12">
+        立即购买，支付成功后获得卡密。<br/>
+        周卡周期灵活，适合多数玩家。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href={PLAN_URLS.week} target="_blank" rel="noopener noreferrer" class="btn-primary text-lg px-12">
+          购买周卡 (推荐)
+        </a>
+        <a href="/download" class="btn-secondary text-lg px-12">
+          先下载软件
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

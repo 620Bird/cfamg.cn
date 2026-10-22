@@ -1,0 +1,419 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import { PLAN_URLS, PURCHASE_URL } from '../config/site';
+---
+
+<Layout
+  title="CF外挂_CF辅助_CF生化外挂_CF生化辅助 - 专业稳定的穿越火线游戏辅助工具"
+  description="专业的CF外挂和CF辅助工具，提供CF生化外挂、CF生化辅助等21项核心功能。支持透视、锁血、加速等功能，覆盖生化模式、团竞、爆破等全模式。周卡仅¥20，支持3小时内提交退款申请。"
+  keywords="CF外挂,CF辅助,CF生化外挂,CF生化辅助,穿越火线外挂,穿越火线辅助,CF透视,CF生化模式辅助,CF辅助工具"
+  image="/images/20261022-161619-620.webp"
+  imageAlt="CF辅助工具生化模式实机战斗画面，显示游戏内功能面板与敌我信息"
+  imageWidth={1280}
+  imageHeight={720}
+>
+  <!-- Hero -->
+  <section class="section-padding flex min-h-screen items-center justify-center overflow-hidden pt-36 pb-20 relative">
+    <!-- 装饰性背景图形 -->
+    <div class="absolute inset-0 opacity-20">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="hero-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" style="stop-color:#d4ff00;stop-opacity:0.3" />
+            <stop offset="100%" style="stop-color:#d4ff00;stop-opacity:0" />
+          </linearGradient>
+        </defs>
+        <circle cx="80%" cy="20%" r="300" fill="url(#hero-grad)" />
+        <circle cx="20%" cy="80%" r="200" fill="url(#hero-grad)" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 xl:gap-20">
+      <div class="text-center lg:text-left">
+        <div class="mb-8 inline-block rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm">
+          <svg class="mr-2 inline-block h-4 w-4 text-[#d4ff00]" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
+          </svg>
+          10,000+ 玩家正在使用
+        </div>
+        <h1 class="mb-8 text-5xl font-black tracking-tight sm:text-6xl lg:text-7xl xl:text-8xl">
+          专业的<br/>
+          <span class="gradient-text">CF游戏辅助</span>
+        </h1>
+        <p class="mx-auto mb-10 max-w-2xl text-lg leading-relaxed text-white/60 md:text-xl lg:mx-0">
+          21项核心功能，支持生化、团竞、爆破等全模式。<br/>
+          简单易用，稳定可靠，3小时内可提交退款申请。
+        </p>
+        <div class="flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
+          <a href="/download" class="btn-primary text-lg">
+            立即下载
+          </a>
+          <a href="/pricing" class="btn-secondary text-lg">
+            查看价格方案
+          </a>
+        </div>
+        <div class="mt-12 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 text-sm text-white/40 lg:justify-start">
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5 text-[#d4ff00]"><use href="#icon-check"/></svg>
+            3小时可申请
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5 text-[#d4ff00]"><use href="#icon-check"/></svg>
+            全模式支持
+          </div>
+          <div class="flex items-center gap-2">
+            <svg class="h-5 w-5 text-[#d4ff00]"><use href="#icon-check"/></svg>
+            24小时客服
+          </div>
+        </div>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-2xl lg:max-w-none">
+        <div class="absolute -inset-6 rounded-[3rem] bg-[#d4ff00]/10 blur-3xl"></div>
+        <EditorialImage
+          src="/images/20261022-161619-620.webp"
+          alt="CF辅助工具生化模式实机战斗画面，显示游戏内功能面板与敌我信息"
+          caption="生化实战 · 功能面板"
+          width={1280}
+          height={720}
+          priority
+          class="relative"
+        />
+        <div class="absolute right-5 top-5 rounded-full border border-white/15 bg-black/60 px-4 py-2 text-xs font-semibold backdrop-blur-md">
+          21 项核心功能
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 信任标识 -->
+  <section class="section-padding border-y border-white/10">
+    <div class="max-w-7xl mx-auto">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+        <div class="text-center">
+          <svg class="w-12 h-12 mx-auto mb-3 text-[#d4ff00]"><use href="#icon-users"/></svg>
+          <div class="text-4xl font-black mb-2">10,247</div>
+          <div class="text-white/60 text-sm">累计用户</div>
+        </div>
+        <div class="text-center">
+          <svg class="w-12 h-12 mx-auto mb-3 text-[#d4ff00]"><use href="#icon-star"/></svg>
+          <div class="text-4xl font-black mb-2">4.9/5.0</div>
+          <div class="text-white/60 text-sm">用户评分</div>
+        </div>
+        <div class="text-center">
+          <svg class="w-12 h-12 mx-auto mb-3 text-[#d4ff00]"><use href="#icon-heart"/></svg>
+          <div class="text-4xl font-black mb-2">87%</div>
+          <div class="text-white/60 text-sm">续费率</div>
+        </div>
+        <div class="text-center">
+          <svg class="w-12 h-12 mx-auto mb-3 text-[#d4ff00]"><use href="#icon-check"/></svg>
+          <div class="text-4xl font-black mb-2">&lt;2%</div>
+          <div class="text-white/60 text-sm">退款率</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 核心功能 -->
+  <section id="features" class="section-padding">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20 grid items-end gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <div>
+          <h2 class="mb-6 text-5xl font-black md:text-6xl">核心功能</h2>
+          <p class="max-w-2xl text-xl text-white/60">精选21项专业功能，覆盖CF游戏所有模式。每项功能都经过精心优化，确保稳定性和易用性。</p>
+        </div>
+        <EditorialImage
+          src="/images/20261022-161650-800.webp"
+          alt="CF辅助工具功能面板与生化模式对局玩家列表实机截图"
+          caption="功能面板 · 对局信息"
+          width={1280}
+          height={720}
+        />
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- 透视系统 -->
+        <div class="card">
+          <svg class="w-16 h-16 mb-6 text-[#d4ff00]"><use href="#icon-eye"/></svg>
+          <h3 class="text-2xl font-bold mb-4">透视系统</h3>
+          <p class="text-white/60 mb-4">
+            在生化模式下实时显示敌人位置、距离和血量。提前掌握战场信息，做好防御准备，大幅提升生存率。
+          </p>
+          <ul class="text-sm text-white/40 space-y-2">
+            <li>• 穿墙显示敌人位置</li>
+            <li>• 实时距离测算</li>
+            <li>• 血量条显示</li>
+          </ul>
+        </div>
+
+        <!-- 零秒换弹 -->
+        <div class="card">
+          <svg class="w-16 h-16 mb-6 text-[#d4ff00]"><use href="#icon-bolt"/></svg>
+          <h3 class="text-2xl font-bold mb-4">零秒换弹</h3>
+          <p class="text-white/60 mb-4">
+            无需等待换弹动画，瞬间完成弹夹更换。在关键时刻保持持续火力输出，不会因换弹陷入危险。
+          </p>
+          <ul class="text-sm text-white/40 space-y-2">
+            <li>• 瞬间完成换弹</li>
+            <li>• 持续火力压制</li>
+            <li>• 提升战斗效率</li>
+          </ul>
+        </div>
+
+        <!-- 智能锁血 -->
+        <div class="card">
+          <svg class="w-16 h-16 mb-6 text-[#d4ff00]"><use href="#icon-shield"/></svg>
+          <h3 class="text-2xl font-bold mb-4">智能锁血</h3>
+          <p class="text-white/60 mb-4">
+            智能保护生命值，防止意外死亡。让你有更多容错空间，在关键时刻稳定发挥，提升整体战绩。
+          </p>
+          <ul class="text-sm text-white/40 space-y-2">
+            <li>• 自动保护血量</li>
+            <li>• 防止意外死亡</li>
+            <li>• 提高容错率</li>
+          </ul>
+        </div>
+
+        <!-- 加速系统 -->
+        <div class="card">
+          <svg class="w-16 h-16 mb-6 text-[#d4ff00]"><use href="#icon-rocket"/></svg>
+          <h3 class="text-2xl font-bold mb-4">加速系统</h3>
+          <p class="text-white/60 mb-4">
+            全方位速度提升，包括移动速度、射击速度和换弹速度。快速转移阵地，逃脱追击，占据战场主动。
+          </p>
+          <ul class="text-sm text-white/40 space-y-2">
+            <li>• 移动速度提升</li>
+            <li>• 射击速度加快</li>
+            <li>• 换弹速度优化</li>
+          </ul>
+        </div>
+
+        <!-- 秒杀辅助 -->
+        <div class="card">
+          <svg class="w-16 h-16 mb-6 text-[#d4ff00]"><use href="#icon-zap"/></svg>
+          <h3 class="text-2xl font-bold mb-4">秒杀辅助</h3>
+          <p class="text-white/60 mb-4">
+            大幅提升武器伤害输出，快速击杀敌人。面对终结者、疯狂宝贝等强力僵尸也能轻松应对。
+          </p>
+          <ul class="text-sm text-white/40 space-y-2">
+            <li>• 伤害输出提升</li>
+            <li>• 快速清理僵尸</li>
+            <li>• 应对强力敌人</li>
+          </ul>
+        </div>
+
+        <!-- 飞天系统 -->
+        <div class="card">
+          <svg class="w-16 h-16 mb-6 text-[#d4ff00]"><use href="#icon-parachute"/></svg>
+          <h3 class="text-2xl font-bold mb-4">飞天系统</h3>
+          <p class="text-white/60 mb-4">
+            快速到达高点或安全位置，获得视野优势。在某些地图中找到最佳防守点，大幅提升团队胜率。
+          </p>
+          <ul class="text-sm text-white/40 space-y-2">
+            <li>• 快速到达高点</li>
+            <li>• 获得视野优势</li>
+            <li>• 找到安全位置</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center">
+        <p class="text-white/60 mb-6">还有15项专业功能等你探索</p>
+        <a href="/features" class="btn-secondary">
+          查看完整功能列表 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 为什么选择我们 -->
+  <section class="section-padding bg-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20 text-center">
+        <h2 class="text-5xl md:text-6xl font-black mb-6">为什么选择我们</h2>
+        <p class="text-xl text-white/60 max-w-2xl mx-auto">与其他CF辅助工具相比，我们在稳定性、安全性和服务质量上都有显著优势。</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="card">
+          <h3 class="text-2xl font-bold mb-4">🔒 稳定可靠</h3>
+          <p class="text-white/60 mb-4">
+            已稳定运行1000+天，服务10,000+玩家。持续更新维护，快速适配游戏新版本。每周定期更新，确保功能持续可用。
+          </p>
+          <div class="text-sm text-white/40">
+            • 1000+ 天稳定运行<br/>
+            • 每周定期更新<br/>
+            • 快速适配新版本
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-2xl font-bold mb-4">🛡️ 安全防护</h3>
+          <p class="text-white/60 mb-4">
+            采用多重防护机制，最大程度降低风险。虽然无法100%保证，但我们的退款率低于2%，证明了产品的可靠性。
+          </p>
+          <div class="text-sm text-white/40">
+            • 多重防护机制<br/>
+            • 退款率 &lt;2%<br/>
+            • 3小时退款申请
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-2xl font-bold mb-4">⚡ 简单易用</h3>
+          <p class="text-white/60 mb-4">
+            一键启动，无需复杂配置。傻瓜式操作，新手也能快速上手。5分钟从下载到使用，全程无障碍。
+          </p>
+          <div class="text-sm text-white/40">
+            • 一键启动<br/>
+            • 5分钟上手<br/>
+            • 无需复杂配置
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-2xl font-bold mb-4">🤝 完善服务</h3>
+          <p class="text-white/60 mb-4">
+            24小时在线客服与邮箱支持，平均5分钟响应，遇到问题随时解决。87%的用户选择续费，证明服务质量。
+          </p>
+          <div class="text-sm text-white/40">
+            • 24小时在线客服<br/>
+            • 5分钟快速响应<br/>
+            • 87% 续费率
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 价格预览 -->
+  <section class="section-padding">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20 text-center">
+        <h2 class="text-5xl md:text-6xl font-black mb-6">选择适合的套餐</h2>
+        <p class="text-xl text-white/60">所有套餐均包含全部21项功能，支持3小时内提交退款申请</p>
+      </div>
+
+      <div class="grid md:grid-cols-4 gap-6">
+        <div class="card text-center">
+          <div class="text-sm text-white/40 mb-2">天卡</div>
+          <div class="text-5xl font-black mb-4">¥10</div>
+          <div class="text-white/60 text-sm mb-8">1天有效期</div>
+          <a href={PLAN_URLS.day} target="_blank" rel="noopener noreferrer" class="btn-secondary w-full block">选择</a>
+        </div>
+
+        <div class="card relative text-center border-2 border-[#d4ff00]">
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-1 bg-[#d4ff00] text-black text-xs font-bold rounded-full">
+            购买推荐
+          </div>
+          <div class="text-sm text-[#d4ff00] mb-2">周卡</div>
+          <div class="text-5xl font-black mb-4">¥20</div>
+          <div class="text-white/60 text-sm mb-8">7天有效期</div>
+          <a href={PLAN_URLS.week} target="_blank" rel="noopener noreferrer" class="btn-primary w-full block">立即购买</a>
+        </div>
+
+        <div class="card text-center">
+          <div class="text-sm text-white/40 mb-2">月卡</div>
+          <div class="text-5xl font-black mb-4">¥50</div>
+          <div class="text-white/60 text-sm mb-8">30天有效期</div>
+          <a href={PLAN_URLS.month} target="_blank" rel="noopener noreferrer" class="btn-secondary w-full block">选择</a>
+        </div>
+
+        <div class="card text-center">
+          <div class="text-sm text-white/40 mb-2">年卡</div>
+          <div class="text-5xl font-black mb-4">¥120</div>
+          <div class="text-white/60 text-sm mb-8">365天有效期</div>
+          <a href={PLAN_URLS.year} target="_blank" rel="noopener noreferrer" class="btn-secondary w-full block">选择</a>
+        </div>
+      </div>
+
+      <div class="mt-12 text-center">
+        <a href="/pricing" class="text-white/60 hover:text-white transition-colors">
+          查看详细价格对比 →
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 用户评价 -->
+  <section class="section-padding bg-white/5">
+    <div class="max-w-7xl mx-auto">
+      <div class="mb-20 text-center">
+        <h2 class="text-5xl md:text-6xl font-black mb-6">用户怎么说</h2>
+        <p class="text-xl text-white/60">真实用户的使用体验分享</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#d4ff00] to-[#a0ff00] flex items-center justify-center text-2xl">
+              🎮
+            </div>
+            <div>
+              <div class="font-bold">战场幽灵</div>
+              <div class="text-sm text-white/40">使用3个月</div>
+            </div>
+          </div>
+          <div class="mb-3">⭐⭐⭐⭐⭐</div>
+          <p class="text-white/60 text-sm">
+            透视功能太实用了，生化模式胜率从40%提升到85%！而且客服响应很快，有问题立刻解决。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#d4ff00] to-[#a0ff00] flex items-center justify-center text-2xl">
+              👑
+            </div>
+            <div>
+              <div class="font-bold">CF老兵</div>
+              <div class="text-sm text-white/40">使用8个月</div>
+            </div>
+          </div>
+          <div class="mb-3">⭐⭐⭐⭐⭐</div>
+          <p class="text-white/60 text-sm">
+            用了8个月一直很稳定，每周更新跟得很及时。功能齐全，价格也合理，性价比很高。
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="flex items-center gap-4 mb-4">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br from-[#d4ff00] to-[#a0ff00] flex items-center justify-center text-2xl">
+              ⚡
+            </div>
+            <div>
+              <div class="font-bold">疾风剑客</div>
+              <div class="text-sm text-white/40">使用1个月</div>
+            </div>
+          </div>
+          <div class="mb-3">⭐⭐⭐⭐⭐</div>
+          <p class="text-white/60 text-sm">
+            看到3小时退款才敢买的，结果用了一周非常满意。操作简单，新手也能快速上手。
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl md:text-7xl font-black mb-8">
+        准备开始了吗？
+      </h2>
+      <p class="text-xl text-white/60 mb-12">
+        加入10,000+玩家，使用专业的CF游戏辅助。<br/>
+        不满意？3小时内可提交退款申请，审核通过后原路退回。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/download" class="btn-primary text-lg px-12">
+          免费下载
+        </a>
+        <a href={PURCHASE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary text-lg px-12">
+          立即购买
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

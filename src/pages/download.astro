@@ -1,0 +1,337 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import { DOWNLOAD_URL, PURCHASE_URL } from '../config/site';
+
+const buildDate = new Intl.DateTimeFormat('sv-SE', {
+  timeZone: 'Asia/Shanghai',
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+}).format(new Date());
+---
+
+<Layout
+  title="CF外挂下载_CF辅助下载_CF生化外挂下载 | 支持Win7-11"
+  description="CF外挂和CF辅助工具下载中心，支持Windows 7/8/10/11系统。下载ZIP压缩包，解压exe到桌面，购买卡密后粘贴登录即可使用全部21项专业功能。"
+  keywords="CF外挂下载,CF辅助下载,CF生化外挂下载,CF生化辅助下载,穿越火线外挂下载,穿越火线辅助下载"
+  image="/images/20261022-161707-300.webp"
+  imageAlt="显示器上运行CF辅助工具与游戏界面的实机拍摄画面"
+  imageWidth={1280}
+  imageHeight={720}
+>
+  <!-- Hero -->
+  <section class="section-padding pt-32 relative overflow-hidden">
+    <!-- 装饰性背景 -->
+    <div class="absolute top-0 right-0 w-1/3 h-full opacity-10">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="download-grad" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" style="stop-color:#d4ff00;stop-opacity:0.5" />
+            <stop offset="100%" style="stop-color:#d4ff00;stop-opacity:0" />
+          </linearGradient>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#download-grad)" />
+        <circle cx="50%" cy="30%" r="150" fill="#d4ff00" opacity="0.2" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+      <div class="text-center lg:text-left">
+        <div class="mb-6 inline-flex rounded-full border border-white/10 bg-white/5 px-4 py-2 text-sm text-white/70">
+          Windows 7 / 8 / 10 / 11 · 64位
+        </div>
+        <h1 class="mb-6 text-5xl font-black tracking-tight md:text-7xl">
+          <span class="gradient-text">下载中心</span>
+        </h1>
+        <p class="mx-auto max-w-3xl text-xl text-white/60 lg:mx-0">
+          下载最新版本的CF辅助工具，支持Windows系统。<br/>
+          解压即用，购买卡密后粘贴登录即可使用。
+        </p>
+      </div>
+      <EditorialImage
+        src="/images/20261022-161707-300.webp"
+        alt="显示器上运行CF辅助工具与游戏界面的实机拍摄画面"
+        caption="实机运行 · 软件界面"
+        width={1280}
+        height={720}
+        priority
+      />
+    </div>
+  </section>
+
+  <!-- 下载区域 -->
+  <section class="py-12 px-6">
+    <div class="max-w-4xl mx-auto">
+      <div class="card text-center p-12">
+        <div class="mb-6">
+          <svg class="w-20 h-20 mx-auto text-[#d4ff00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+          </svg>
+        </div>
+        <h2 class="text-3xl font-bold mb-4">CF辅助工具 v2.1.0</h2>
+        <p class="text-white/60 mb-8">
+          最新稳定版 · 更新时间：<time id="download-updated" datetime={buildDate}>{buildDate}</time>
+        </p>
+
+        <div class="flex justify-center mb-8">
+          <a href={DOWNLOAD_URL} download="CrossFireAMG.zip" rel="noopener" class="btn-primary text-lg px-12">
+            Windows 下载 (.zip)
+          </a>
+        </div>
+
+        <div class="text-sm text-white/40">
+          <p class="mb-2">支持系统：Windows 7 / 8 / 10 / 11 (64位)</p>
+          <p>文件格式：ZIP 压缩包 · 下载后解压运行</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 使用流程 -->
+  <section class="section-padding bg-white/5">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-16 text-center">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">使用流程</h2>
+        <p class="text-xl text-white/60">下载、购买卡密、解压运行，按以下7步操作</p>
+      </div>
+
+      <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+        <div class="card">
+          <div class="text-5xl font-black text-[#d4ff00] mb-4">01</div>
+          <h3 class="text-2xl font-bold mb-4">下载软件</h3>
+          <p class="text-white/60 mb-4">
+            点击上方下载按钮，下载最新版本的CF辅助工具ZIP压缩包。
+          </p>
+          <div class="text-sm text-white/40">
+            • 支持 Windows 7/8/10/11 64位<br/>
+            • 下载格式为 ZIP 压缩包<br/>
+            • 下载完成后保留压缩包
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="text-5xl font-black text-[#d4ff00] mb-4">02</div>
+          <h3 class="text-2xl font-bold mb-4">在网站购买卡密</h3>
+          <p class="text-white/60 mb-4">
+            前往价格页选择套餐，完成支付后获得本次购买的卡密。
+          </p>
+          <div class="text-sm text-white/40">
+            • 选择套餐<br/>
+            • 完成支付<br/>
+            • 保存购买得到的卡密
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="text-5xl font-black text-[#d4ff00] mb-4">03</div>
+          <h3 class="text-2xl font-bold mb-4">解压到桌面</h3>
+          <p class="text-white/60 mb-4">
+            打开下载的压缩包，把里面的exe文件解压到桌面。
+          </p>
+          <div class="text-sm text-white/40">
+            • 只解压exe文件<br/>
+            • 放到桌面<br/>
+            • 不要直接在压缩包内运行
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="text-5xl font-black text-[#d4ff00] mb-4">04</div>
+          <h3 class="text-2xl font-bold mb-4">运行软件</h3>
+          <p class="text-white/60 mb-4">
+            双击桌面上的exe文件，启动CF辅助工具。
+          </p>
+          <div class="text-sm text-white/40">
+            • 双击exe运行<br/>
+            • 如系统拦截请选择允许<br/>
+            • 必要时以管理员身份运行
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="text-5xl font-black text-[#d4ff00] mb-4">05</div>
+          <h3 class="text-2xl font-bold mb-4">粘贴卡密</h3>
+          <p class="text-white/60 mb-4">
+            在软件登录界面粘贴你在网站购买的卡密。
+          </p>
+          <div class="text-sm text-white/40">
+            • 完整粘贴卡密<br/>
+            • 不要带多余空格<br/>
+            • 确认卡密没有缺字符
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="text-5xl font-black text-[#d4ff00] mb-4">06</div>
+          <h3 class="text-2xl font-bold mb-4">点击登录</h3>
+          <p class="text-white/60 mb-4">
+            确认卡密后点击登录，等待软件完成验证。
+          </p>
+          <div class="text-sm text-white/40">
+            • 点击登录<br/>
+            • 确认登录成功<br/>
+            • 登录异常请联系在线客服
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="text-5xl font-black text-[#d4ff00] mb-4">07</div>
+          <h3 class="text-2xl font-bold mb-4">上游戏使用</h3>
+          <p class="text-white/60 mb-4">
+            登录成功后进入CF游戏，按需要使用已解锁的功能。
+          </p>
+          <div class="text-sm text-white/40">
+            • 进入CF游戏<br/>
+            • 按需开启功能<br/>
+            • 使用过程中保持软件运行
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 系统要求 -->
+  <section class="section-padding">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-16">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">系统要求</h2>
+        <p class="text-xl text-white/60">确保你的电脑满足以下配置要求</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <div class="card">
+          <h3 class="text-2xl font-bold mb-6">最低配置</h3>
+          <div class="space-y-4 text-white/60">
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span>操作系统</span>
+              <span class="text-white">Windows 7 64位</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span>处理器</span>
+              <span class="text-white">Intel Core i3</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span>内存</span>
+              <span class="text-white">4GB RAM</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span>硬盘</span>
+              <span class="text-white">100MB 可用空间</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 class="text-2xl font-bold mb-6">推荐配置</h3>
+          <div class="space-y-4 text-white/60">
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span>操作系统</span>
+              <span class="text-white">Windows 10/11 64位</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span>处理器</span>
+              <span class="text-white">Intel Core i5 或更高</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span>内存</span>
+              <span class="text-white">8GB RAM 或更高</span>
+            </div>
+            <div class="flex justify-between border-b border-white/10 pb-3">
+              <span>硬盘</span>
+              <span class="text-white">SSD 固态硬盘</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section class="section-padding bg-white/5">
+    <div class="max-w-4xl mx-auto">
+      <div class="mb-16 text-center">
+        <h2 class="text-4xl md:text-5xl font-black mb-6">使用常见问题</h2>
+      </div>
+
+      <div class="space-y-4">
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">下载速度慢怎么办？</summary>
+          <p class="mt-4 text-white/60">
+            我们的下载服务器位于国内，正常情况下下载速度很快。如果遇到下载慢的情况，可以尝试更换网络或联系客服获取备用下载链接。
+          </p>
+        </details>
+
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">杀毒软件报毒怎么办？</summary>
+          <p class="mt-4 text-white/60">
+            部分杀毒软件可能会误报，这是游戏辅助工具的常见现象。我们的软件已通过多家安全机构检测，可以放心使用。运行前请将exe添加到杀毒软件白名单。
+          </p>
+        </details>
+
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">解压或运行失败怎么办？</summary>
+          <p class="mt-4 text-white/60">
+            请确认：1) ZIP压缩包已完整下载；2) exe文件已解压到桌面；3) 以管理员身份运行；4) 杀毒软件没有拦截。如仍有问题，请联系网页右下角在线客服或发送邮件。
+          </p>
+        </details>
+
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">可以在虚拟机中使用吗？</summary>
+          <p class="mt-4 text-white/60">
+            不建议在虚拟机中使用。我们的软件需要直接访问系统底层，在虚拟机环境下可能无法正常工作。请在真实物理机上运行使用。
+          </p>
+        </details>
+
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">卡密在哪里输入？</summary>
+          <p class="mt-4 text-white/60">
+            运行软件后，在登录界面粘贴购买获得的卡密，点击登录即可。卡密需要完整粘贴，不要带有额外空格。
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl md:text-6xl font-black mb-8">
+        下载后如何获取卡密？
+      </h2>
+      <p class="text-xl text-white/60 mb-12">
+        先在网站购买卡密，再把压缩包中的exe文件解压到桌面。<br/>
+        运行软件后粘贴卡密并点击登录，即可进入游戏使用。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/pricing" class="btn-primary text-lg px-12">
+          查看价格
+        </a>
+        <a href={PURCHASE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary text-lg px-12">
+          立即购买卡密
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <script is:inline>
+    const updateDownloadDate = () => {
+      const date = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Asia/Shanghai',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit',
+      }).format(new Date());
+      const target = document.getElementById('download-updated');
+
+      if (target) {
+        target.textContent = date;
+        target.setAttribute('datetime', date);
+      }
+    };
+
+    updateDownloadDate();
+    window.setInterval(updateDownloadDate, 60_000);
+    document.addEventListener('visibilitychange', updateDownloadDate);
+  </script>
+</Layout>

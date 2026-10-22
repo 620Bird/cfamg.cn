@@ -1,0 +1,209 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import { REFUND_URL, SUPPORT_EMAIL, SUPPORT_MAILTO } from '../config/site';
+---
+
+<Layout
+  title="CF外挂退款_CF辅助退款政策_3小时申请平台审核"
+  description="CF外挂和CF辅助工具提供3小时退款申请保障。购买后可在570ka退款页面填写订单号、联系方式和退款原因，平台审核通常约24小时，审核通过后原路退回支付账户。"
+  keywords="CF外挂退款,CF辅助退款,CF生化外挂退款,CF辅助退款政策,CF外挂退款流程"
+  image="/images/refund-guarantee.jpg"
+  imageAlt="双方握手确认退款保障服务，表现CF辅助3小时退款与平台审核流程"
+>
+  <!-- Hero -->
+  <section class="section-padding pt-32 relative overflow-hidden">
+    <!-- 装饰性图形 -->
+    <div class="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 opacity-10">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+        <path d="M200,50 L250,150 L350,150 L270,220 L300,330 L200,260 L100,330 L130,220 L50,150 L150,150 Z" fill="#d4ff00" opacity="0.3"/>
+        <circle cx="200" cy="200" r="120" fill="none" stroke="#d4ff00" stroke-width="3" opacity="0.2"/>
+      </svg>
+    </div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+      <div class="text-center lg:text-left">
+        <svg class="mx-auto mb-8 h-20 w-20 text-[#d4ff00] lg:mx-0"><use href="#icon-heart"/></svg>
+        <h1 class="mb-6 text-5xl font-black tracking-tight md:text-7xl">
+          <span class="gradient-text">3小时退款申请</span>
+        </h1>
+        <p class="mx-auto max-w-3xl text-xl leading-relaxed text-white/60 lg:mx-0">
+          购买后3小时内，可以前往570ka退款页面提交申请。填写订单号、联系方式与退款原因后提交，平台审核通常约24小时，审核通过后将原路退回支付账户。
+        </p>
+        <div class="mt-10 flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+          <a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="btn-primary text-lg">
+            前往平台申请退款
+          </a>
+          <a href="#refund-process" class="btn-secondary text-lg">
+            查看退款流程
+          </a>
+        </div>
+      </div>
+      <EditorialImage
+        src="/images/refund-guarantee.jpg"
+        alt="双方握手确认退款保障服务，表现CF辅助3小时退款与平台审核流程"
+        caption="退款保障 · 平台审核"
+        priority
+      />
+    </div>
+  </section>
+
+  <!-- 退款流程 -->
+  <section id="refund-process" class="section-padding">
+    <div class="max-w-6xl mx-auto">
+      <div class="mb-20 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+        <div class="card text-center">
+          <div class="text-4xl font-black text-[#d4ff00] mb-4 whitespace-nowrap">3小时</div>
+          <h2 class="text-xl font-bold mb-3">申请窗口</h2>
+          <p class="text-white/60 text-sm">购买后3小时内可提交退款申请</p>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl font-black text-[#d4ff00] mb-4 whitespace-nowrap">3项</div>
+          <h2 class="text-xl font-bold mb-3">必填信息</h2>
+          <p class="text-white/60 text-sm">订单号、联系方式、退款原因</p>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl font-black text-[#d4ff00] mb-4 whitespace-nowrap">约24小时</div>
+          <h2 class="text-xl font-bold mb-3">平台审核</h2>
+          <p class="text-white/60 text-sm">提交后由平台进行审核</p>
+        </div>
+        <div class="card text-center">
+          <div class="text-4xl font-black text-[#d4ff00] mb-4 whitespace-nowrap">原路</div>
+          <h2 class="text-xl font-bold mb-3">退款方式</h2>
+          <p class="text-white/60 text-sm">审核通过后退回原支付账户</p>
+        </div>
+      </div>
+
+      <div class="mb-20">
+        <div class="mb-12 text-center">
+          <h2 class="text-4xl md:text-5xl font-black mb-6">退款申请步骤</h2>
+          <p class="text-xl text-white/60">退款统一通过570ka平台提交和处理</p>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          <div class="card">
+            <div class="text-4xl font-black text-[#d4ff00] mb-4">01</div>
+            <h3 class="text-xl font-bold mb-3">打开退款页面</h3>
+            <p class="text-white/60 text-sm">
+              前往 <a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="text-[#d4ff00] hover:text-white transition-colors">570ka退款页面</a>
+            </p>
+          </div>
+          <div class="card">
+            <div class="text-4xl font-black text-[#d4ff00] mb-4">02</div>
+            <h3 class="text-xl font-bold mb-3">填写订单号</h3>
+            <p class="text-white/60 text-sm">
+              输入购买时生成的订单号，用于平台核对订单
+            </p>
+          </div>
+          <div class="card">
+            <div class="text-4xl font-black text-[#d4ff00] mb-4">03</div>
+            <h3 class="text-xl font-bold mb-3">填写联系方式与原因</h3>
+            <p class="text-white/60 text-sm">
+              填写可联系到你的方式和本次退款原因
+            </p>
+          </div>
+          <div class="card">
+            <div class="text-4xl font-black text-[#d4ff00] mb-4">04</div>
+            <h3 class="text-xl font-bold mb-3">提交并等待审核</h3>
+            <p class="text-white/60 text-sm">
+              平台审核通过后，款项将原路退回支付账户
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card p-8 md:p-12">
+        <h2 class="text-3xl font-bold mb-8">退款申请说明</h2>
+        <div class="grid gap-8 text-white/60 md:grid-cols-2">
+          <div>
+            <h3 class="text-xl font-semibold text-white mb-3">申请入口</h3>
+            <p>
+              退款申请统一通过 <a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="text-[#d4ff00] hover:text-white transition-colors">https://www.570ka.cn/complaint</a> 提交，网站客服不直接处理退款审核。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-white mb-3">需要填写的信息</h3>
+            <ul class="space-y-2 ml-4">
+              <li>• 订单号</li>
+              <li>• 联系方式</li>
+              <li>• 退款原因</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-white mb-3">审核与退款</h3>
+            <p>
+              提交后由平台审核，审核期通常在24小时左右。审核通过后，款项会原路退回你的支付账户；具体到账时间以支付平台处理进度为准。
+            </p>
+          </div>
+          <div>
+            <h3 class="text-xl font-semibold text-white mb-3">退款后卡密</h3>
+            <p>
+              退款成功后，对应卡密将失效。如再次购买，会获得新的卡密。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 常见问题 -->
+  <section class="section-padding bg-white/5">
+    <div class="max-w-4xl mx-auto">
+      <h2 class="text-4xl md:text-5xl font-black mb-12 text-center">退款常见问题</h2>
+      <div class="space-y-4">
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">退款申请需要填写什么？</summary>
+          <p class="mt-4 text-white/60">
+            需要填写订单号、联系方式和退款原因。订单号用于核对购买记录，联系方式用于平台审核过程中联系你。
+          </p>
+        </details>
+
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">审核需要多久？</summary>
+          <p class="mt-4 text-white/60">
+            平台审核期通常在24小时左右。审核结果和退款进度以570ka退款页面显示为准。
+          </p>
+        </details>
+
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">退款会退到哪里？</summary>
+          <p class="mt-4 text-white/60">
+            审核通过后，退款将原路退回你支付时使用的账户。具体到账时间取决于支付平台的处理进度。
+          </p>
+        </details>
+
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">退款后卡密还能使用吗？</summary>
+          <p class="mt-4 text-white/60">
+            退款成功后，对应卡密将失效。再次购买会生成新的卡密。
+          </p>
+        </details>
+
+        <details class="card">
+          <summary class="font-semibold cursor-pointer text-lg">如何查询退款进度？</summary>
+          <p class="mt-4 text-white/60">
+            请先在 <a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="text-[#d4ff00] hover:text-white transition-colors">570ka退款页面</a> 查看审核状态。如需人工协助，可通过邮箱 <a href={SUPPORT_MAILTO} class="text-[#d4ff00] hover:text-white transition-colors">{SUPPORT_EMAIL}</a> 或网页右下角在线客服联系我们。
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl md:text-6xl font-black mb-8">需要申请退款？</h2>
+      <p class="text-xl text-white/60 mb-12">
+        请前往570ka退款页面，填写订单号、联系方式和退款原因后提交。<br/>
+        平台审核通常约24小时，审核通过后退回原支付账户。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="btn-primary text-lg px-12">
+          前往平台申请退款
+        </a>
+        <a href="/pricing" class="btn-secondary text-lg px-12">
+          返回价格方案
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

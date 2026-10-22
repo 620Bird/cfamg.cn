@@ -1,0 +1,348 @@
+---
+import Layout from '../layouts/Layout.astro';
+import EditorialImage from '../components/EditorialImage.astro';
+import { PURCHASE_URL } from '../config/site';
+
+const features = [
+  {
+    category: 'S级功能',
+    description: '核心竞争力功能',
+    items: [
+      {
+        name: '透视系统',
+        icon: 'eye',
+        desc: '穿墙显示敌人位置、距离和血量，提前掌握战场信息',
+        details: ['实时位置显示', '距离测算', '血量显示', '支持所有模式']
+      },
+      {
+        name: '零秒换弹',
+        icon: 'bolt',
+        desc: '瞬间完成弹夹更换，保持持续火力输出',
+        details: ['无需等待', '持续输出', '关键时刻不掉链子', '提升战斗效率']
+      },
+      {
+        name: '智能锁血',
+        icon: 'shield',
+        desc: '自动保护生命值，防止意外死亡',
+        details: ['智能保护', '防止意外', '提高容错率', '稳定发挥']
+      },
+      {
+        name: '加速系统',
+        icon: 'rocket',
+        desc: '全方位速度提升，移动、射击、换弹全面加速',
+        details: ['移动加速', '射击加速', '换弹加速', '全面提升']
+      },
+      {
+        name: '秒杀辅助',
+        icon: 'zap',
+        desc: '大幅提升武器伤害，快速击杀敌人',
+        details: ['伤害提升', '快速清理', '应对强敌', '高效输出']
+      },
+      {
+        name: '飞天系统',
+        icon: 'parachute',
+        desc: '快速到达高点，获得视野和位置优势',
+        details: ['到达高点', '视野优势', '安全位置', '战略价值']
+      }
+    ]
+  },
+  {
+    category: 'A级功能',
+    description: '战术辅助功能',
+    items: [
+      {
+        name: '自动瞄准',
+        icon: 'target',
+        desc: '辅助瞄准系统，提高命中率',
+        details: ['辅助瞄准', '提高命中', '可调节强度', '智能识别']
+      },
+      {
+        name: '无后坐力',
+        icon: 'gamepad',
+        desc: '消除武器后坐力，稳定弹道',
+        details: ['消除后坐', '稳定弹道', '精准射击', '远距离优势']
+      },
+      {
+        name: '无限子弹',
+        icon: 'gun',
+        desc: '无需担心弹药，持续火力压制',
+        details: ['无限弹药', '持续输出', '无需补给', '火力压制']
+      },
+      {
+        name: '雷达系统',
+        icon: 'radar',
+        desc: '小地图显示敌人位置，掌握战场全局',
+        details: ['小地图显示', '实时更新', '全局掌控', '战略优势']
+      },
+      {
+        name: '无限手雷',
+        icon: 'bomb',
+        desc: '无限使用手雷和闪光弹',
+        details: ['无限使用', '战术道具', '清场利器', '配合透视']
+      },
+      {
+        name: '夜视功能',
+        icon: 'eye',
+        desc: '黑暗环境清晰视野',
+        details: ['夜间优势', '清晰视野', '暗图专用', '提升体验']
+      },
+      {
+        name: '队友显示',
+        icon: 'users',
+        desc: '实时显示队友位置和状态',
+        details: ['队友位置', '状态显示', '团队配合', '战术协同']
+      },
+      {
+        name: '敌人标记',
+        icon: 'target',
+        desc: '自动标记敌人，方便追踪',
+        details: ['自动标记', '便于追踪', '不丢失目标', '提高效率']
+      }
+    ]
+  },
+  {
+    category: 'B级功能',
+    description: '增强体验功能',
+    items: [
+      {
+        name: '跳跃增强',
+        icon: 'rocket',
+        desc: '提升跳跃高度和距离',
+        details: ['跳得更高', '跳得更远', '灵活移动', '到达特殊位置']
+      },
+      {
+        name: '静音脚步',
+        icon: 'shield',
+        desc: '移动无声，不被敌人发现',
+        details: ['无声移动', '偷袭利器', '战术潜行', '出其不意']
+      },
+      {
+        name: '快速复活',
+        icon: 'heart',
+        desc: '减少复活等待时间',
+        details: ['快速回归', '减少等待', '提高效率', '节省时间']
+      },
+      {
+        name: '防闪光',
+        icon: 'eye',
+        desc: '免疫闪光弹效果',
+        details: ['免疫闪光', '保持视野', '反制道具', '稳定输出']
+      },
+      {
+        name: '自动拾取',
+        icon: 'hand',
+        desc: '自动拾取武器和道具',
+        details: ['自动拾取', '快速补给', '省去操作', '提高效率']
+      },
+      {
+        name: '穿墙射击',
+        icon: 'wall',
+        desc: '子弹可穿透障碍物',
+        details: ['穿透障碍', '无视掩体', '打击躲藏', '战术优势']
+      },
+      {
+        name: '子弹追踪',
+        icon: 'crosshair',
+        desc: '子弹自动追踪目标',
+        details: ['自动追踪', '必中目标', '新手友好', '提高命中']
+      }
+    ]
+  }
+];
+
+// 图标映射函数
+function getIconSVG(iconName: string) {
+  return `<svg class="w-16 h-16 text-[#d4ff00]"><use href="#icon-${iconName}"></use></svg>`;
+}
+---
+
+<Layout
+  title="CF外挂功能_CF辅助功能_CF生化外挂功能列表 | 21项专业功能"
+  description="详细介绍CF外挂和CF辅助的21项专业功能：透视、锁血、加速、秒杀、飞天等。支持CF生化外挂、生化模式、团竞、爆破等全模式，每项功能都经过精心优化。"
+  keywords="CF外挂功能,CF辅助功能,CF生化外挂功能,CF透视,CF锁血,CF加速,CF秒杀,CF飞天,穿越火线外挂功能"
+  image="/images/20261022-161634-090.webp"
+  imageAlt="CF辅助工具生化模式近战实机画面，显示生化幽灵与游戏内功能面板"
+  imageWidth={1280}
+  imageHeight={720}
+>
+  <!-- Hero -->
+  <section class="section-padding pt-32 relative overflow-hidden">
+    <!-- 装饰性背景 -->
+    <div class="absolute top-0 left-0 w-full h-64 opacity-10">
+      <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#d4ff00" stroke-width="0.5"/>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+      </svg>
+    </div>
+
+    <div class="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[1fr_0.9fr] lg:gap-16">
+      <div class="text-center lg:text-left">
+        <h1 class="mb-6 text-5xl font-black tracking-tight md:text-7xl">
+          <span class="gradient-text">21项专业功能</span>
+        </h1>
+        <p class="mx-auto mb-8 max-w-3xl text-xl text-white/60 lg:mx-0">
+          每项功能都经过精心设计和优化，确保稳定性和易用性。<br/>
+          支持CF游戏所有模式，让你在任何战场都能占据优势。
+        </p>
+        <div class="flex flex-col justify-center gap-4 sm:flex-row lg:justify-start">
+          <a href="/download" class="btn-primary">
+            下载软件
+          </a>
+          <a href="/pricing" class="btn-secondary">
+            查看价格
+          </a>
+        </div>
+      </div>
+      <EditorialImage
+        src="/images/20261022-161634-090.webp"
+        alt="CF辅助工具生化模式近战实机画面，显示生化幽灵与游戏内功能面板"
+        caption="生化实战 · 功能面板"
+        width={1280}
+        height={720}
+        priority
+      />
+    </div>
+  </section>
+
+  <!-- 功能分类展示 -->
+  {features.map((category) => (
+    <section class="section-padding">
+      <div class="max-w-7xl mx-auto">
+        <div class="mb-16">
+          <div class="flex items-center gap-4 mb-4">
+            <h2 class="text-4xl md:text-5xl font-black">{category.category}</h2>
+            <span class="text-white/40">—</span>
+            <span class="text-white/60">{category.description}</span>
+          </div>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          {category.items.map((feature) => (
+            <div class="card">
+              <div class="flex items-start gap-6">
+                <div class="flex-shrink-0" set:html={getIconSVG(feature.icon)} />
+                <div class="flex-1">
+                  <h3 class="text-2xl font-bold mb-3">{feature.name}</h3>
+                  <p class="text-white/60 mb-4">{feature.desc}</p>
+                  <ul class="grid grid-cols-2 gap-2 text-sm text-white/40">
+                    {feature.details.map((detail) => (
+                      <li class="flex items-center gap-2">
+                        <svg class="w-4 h-4 text-[#d4ff00] flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
+                        </svg>
+                        {detail}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <!-- 实机战绩 -->
+  <section class="section-padding">
+    <div class="max-w-7xl mx-auto grid items-center gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+      <div class="text-center lg:text-left">
+        <div class="mb-6 inline-flex rounded-full border border-[#d4ff00]/20 bg-[#d4ff00]/10 px-4 py-2 text-sm text-[#d4ff00]">
+          真实运行截图
+        </div>
+        <h2 class="mb-6 text-4xl font-black md:text-5xl">实机战绩记录</h2>
+        <p class="mx-auto mb-8 max-w-2xl text-xl leading-relaxed text-white/60 lg:mx-0">
+          软件实际运行中的赛季记录与对局数据截图。<br/>
+          功能面板、战绩统计和对局信息均来自真实运行界面。
+        </p>
+        <div class="flex flex-wrap justify-center gap-3 text-sm text-white/60 lg:justify-start">
+          <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2">赛季记录</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2">对局数据</span>
+          <span class="rounded-full border border-white/10 bg-white/5 px-4 py-2">功能面板</span>
+        </div>
+      </div>
+      <EditorialImage
+        src="/images/20261022-161659-260.webp"
+        alt="CF辅助工具在游戏赛季记录页面运行的实机截图，显示对局数据与功能面板"
+        caption="赛季记录 · 实战数据"
+        width={1280}
+        height={720}
+      />
+    </div>
+  </section>
+
+  <!-- 模式支持 -->
+  <section class="section-padding bg-white/5 relative overflow-hidden">
+    <!-- 装饰性图形 -->
+    <div class="absolute bottom-0 left-0 w-full h-48 opacity-10">
+      <svg class="w-full h-full" viewBox="0 0 1200 200" xmlns="http://www.w3.org/2000/svg">
+        <path d="M0,100 C300,20 500,180 800,100 C1000,40 1100,160 1200,100 L1200,200 L0,200 Z" fill="#d4ff00" opacity="0.4"/>
+      </svg>
+    </div>
+
+    <div class="max-w-7xl mx-auto relative z-10">
+      <div class="mb-16 text-center">
+        <h2 class="mb-6 text-4xl font-black md:text-5xl">支持所有游戏模式</h2>
+        <p class="text-xl text-white/60">所有功能在以下模式中均可使用</p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="card text-center">
+          <svg class="w-16 h-16 mx-auto mb-4 text-[#d4ff00]"><use href="#icon-users"/></svg>
+          <h3 class="text-2xl font-bold mb-2">生化模式</h3>
+          <p class="text-white/60 text-sm">主打模式，功能优化最完善</p>
+        </div>
+        <div class="card text-center">
+          <svg class="w-16 h-16 mx-auto mb-4 text-[#d4ff00]"><use href="#icon-target"/></svg>
+          <h3 class="text-2xl font-bold mb-2">团队竞技</h3>
+          <p class="text-white/60 text-sm">经典对战模式，全功能支持</p>
+        </div>
+        <div class="card text-center">
+          <svg class="w-16 h-16 mx-auto mb-4 text-[#d4ff00]"><use href="#icon-bomb"/></svg>
+          <h3 class="text-2xl font-bold mb-2">爆破模式</h3>
+          <p class="text-white/60 text-sm">战术模式，策略辅助增强</p>
+        </div>
+        <div class="card text-center">
+          <svg class="w-16 h-16 mx-auto mb-4 text-[#d4ff00]"><use href="#icon-star"/></svg>
+          <h3 class="text-2xl font-bold mb-2">挑战模式</h3>
+          <p class="text-white/60 text-sm">PVE模式，轻松通关</p>
+        </div>
+        <div class="card text-center">
+          <svg class="w-16 h-16 mx-auto mb-4 text-[#d4ff00]"><use href="#icon-eye"/></svg>
+          <h3 class="text-2xl font-bold mb-2">幽灵模式</h3>
+          <p class="text-white/60 text-sm">隐身对战，透视优势明显</p>
+        </div>
+        <div class="card text-center">
+          <svg class="w-16 h-16 mx-auto mb-4 text-[#d4ff00]"><use href="#icon-gamepad"/></svg>
+          <h3 class="text-2xl font-bold mb-2">其他模式</h3>
+          <p class="text-white/60 text-sm">全模式通用，持续优化</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-padding">
+    <div class="max-w-4xl mx-auto text-center">
+      <h2 class="text-5xl md:text-6xl font-black mb-8">
+        解锁全部功能
+      </h2>
+      <p class="text-xl text-white/60 mb-12">
+        下载软件后按使用流程解压运行，购买卡密并登录即可解锁全部21项专业功能。<br/>
+        不满意？3小时内可提交退款申请。
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="/download" class="btn-primary text-lg px-12">
+          立即下载
+        </a>
+        <a href={PURCHASE_URL} target="_blank" rel="noopener noreferrer" class="btn-secondary text-lg px-12">
+          购买卡密
+        </a>
+      </div>
+    </div>
+  </section>
+</Layout>

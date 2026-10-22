@@ -1,0 +1,50 @@
+---
+interface Props {
+  src: string;
+  alt: string;
+  caption?: string;
+  class?: string;
+  imgClass?: string;
+  priority?: boolean;
+  width?: number;
+  height?: number;
+}
+
+const {
+  src,
+  alt,
+  caption,
+  class: className = '',
+  imgClass = '',
+  priority = false,
+  width = 1600,
+  height = 900,
+} = Astro.props;
+---
+
+<figure class:list={[
+  'group relative overflow-hidden rounded-[2rem] border border-white/10 bg-white/[0.03] shadow-[0_32px_90px_rgba(0,0,0,0.45)]',
+  className,
+]}>
+  <img
+    src={src}
+    alt={alt}
+    width={width}
+    height={height}
+    loading={priority ? 'eager' : 'lazy'}
+    decoding="async"
+    fetchpriority={priority ? 'high' : 'auto'}
+    class:list={[
+      'aspect-video h-auto w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]',
+      imgClass,
+    ]}
+  />
+  <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent"></div>
+  <div class="pointer-events-none absolute inset-0 rounded-[2rem] ring-1 ring-inset ring-white/10"></div>
+  {caption && (
+    <figcaption class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-7">
+      <span class="text-sm font-medium text-white/85 md:text-base">{caption}</span>
+      <span class="text-[10px] uppercase tracking-[0.24em] text-[#d4ff00]/80">Game Visual</span>
+    </figcaption>
+  )}
+</figure>
