@@ -28,6 +28,15 @@ const canonicalURL = new URL(Astro.url.pathname, siteURL);
 const ogImageURL = new URL(image, siteURL);
 const imageType = image.endsWith('.webp') ? 'image/webp' : image.endsWith('.png') ? 'image/png' : 'image/jpeg';
 const buildYear = new Date().getFullYear();
+const currentPath = Astro.url.pathname === '/' ? '/' : Astro.url.pathname.replace(/\/+$/, '');
+const mobileNavLinks = [
+  { href: '/', label: '首页' },
+  { href: '/features', label: '完整功能' },
+  { href: '/pricing', label: '价格方案' },
+  { href: '/download', label: '下载中心' },
+  { href: '/faq', label: '常见问题' },
+  { href: '/refund', label: '退款政策' },
+];
 ---
 
 <!doctype html>
@@ -107,9 +116,9 @@ const buildYear = new Date().getFullYear();
   </head>
   <body>
     <!-- 导航 -->
-    <nav class="fixed top-0 w-full z-50 bg-[#0a0a0a]/80 backdrop-blur-lg border-b border-white/10">
-      <div class="max-w-7xl mx-auto px-6 h-20 flex items-center justify-between">
-        <a href="/" class="text-xl font-bold">CF<span class="text-neon">辅助工具</span></a>
+    <nav class="fixed top-0 z-[60] w-full border-b border-white/10 bg-[#0a0a0a]/90 backdrop-blur-xl" aria-label="主导航">
+      <div class="relative z-10 mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:h-20 sm:px-6">
+        <a href="/" class="inline-flex min-h-11 items-center text-xl font-bold">CF<span class="text-neon">辅助工具</span></a>
         <div class="hidden md:flex items-center gap-8">
           <a href="/#features" class="text-sm text-white/60 hover:text-white transition-colors">功能</a>
           <a href="/features" class="text-sm text-white/60 hover:text-white transition-colors">完整功能</a>
@@ -117,6 +126,54 @@ const buildYear = new Date().getFullYear();
           <a href="/download" class="text-sm text-white/60 hover:text-white transition-colors">下载</a>
           <a href="/faq" class="text-sm text-white/60 hover:text-white transition-colors">FAQ</a>
           <a href={PURCHASE_URL} target="_blank" rel="noopener noreferrer" class="btn-primary text-sm">立即购买</a>
+        </div>
+        <button
+          id="mobile-menu-toggle"
+          type="button"
+          class="mobile-menu-toggle md:hidden"
+          aria-controls="mobile-menu"
+          aria-expanded="false"
+        >
+          <span class="sr-only">打开导航菜单</span>
+          <svg class="menu-icon-open h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+          <svg class="menu-icon-close h-6 w-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="mobile-menu-backdrop" class="mobile-menu-backdrop md:hidden" aria-hidden="true"></div>
+      <div id="mobile-menu" class="mobile-menu md:hidden" aria-hidden="true">
+        <div class="px-4 pb-6 pt-3 sm:px-6">
+          <nav class="grid gap-1" aria-label="移动端导航">
+            {mobileNavLinks.map((item) => (
+              <a
+                href={item.href}
+                class:list={[
+                  'mobile-nav-link',
+                  currentPath === item.href && 'mobile-nav-link-active',
+                ]}
+                aria-current={currentPath === item.href ? 'page' : undefined}
+              >
+                <span>{item.label}</span>
+                <svg class="h-5 w-5 text-white/25" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
+            ))}
+          </nav>
+
+          <div class="mt-5 grid grid-cols-2 gap-3">
+            <a href={PURCHASE_URL} target="_blank" rel="noopener noreferrer" class="btn-primary w-full text-center text-sm">立即购买</a>
+            <a href={SUPPORT_MAILTO} class="btn-secondary w-full text-center text-sm">邮件客服</a>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between gap-3 rounded-2xl border border-white/10 bg-white/[0.03] px-4 py-3 text-xs text-white/50">
+            <span>Windows 7–11 · 64位</span>
+            <span class="text-right text-[#d4ff00]">3小时可申请退款</span>
+          </div>
         </div>
       </div>
     </nav>
@@ -126,35 +183,35 @@ const buildYear = new Date().getFullYear();
     <slot />
 
     <!-- Footer -->
-    <footer class="border-t border-white/10 py-16 px-6">
+    <footer class="border-t border-white/10 px-5 py-12 sm:px-6 sm:py-16">
       <div class="max-w-7xl mx-auto">
-        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
-          <div>
+        <div class="mb-10 grid grid-cols-2 gap-x-6 gap-y-9 md:grid-cols-4 md:gap-12 md:mb-12">
+          <div class="col-span-2 md:col-span-1">
             <h3 class="text-xl font-bold mb-4">CF<span class="text-neon">辅助工具</span></h3>
             <p class="text-white/60 text-sm">专业稳定的CF游戏辅助<br/>21项功能 · 全模式支持</p>
           </div>
           <div>
-            <h4 class="font-semibold mb-4">产品</h4>
-            <ul class="space-y-2 text-sm text-white/60">
-              <li><a href="/features" class="hover:text-white transition-colors">功能列表</a></li>
-              <li><a href="/pricing" class="hover:text-white transition-colors">价格方案</a></li>
-              <li><a href="/download" class="hover:text-white transition-colors">下载</a></li>
+            <h4 class="font-semibold mb-2">产品</h4>
+            <ul class="text-sm text-white/60">
+              <li><a href="/features" class="footer-link hover:text-white transition-colors">功能列表</a></li>
+              <li><a href="/pricing" class="footer-link hover:text-white transition-colors">价格方案</a></li>
+              <li><a href="/download" class="footer-link hover:text-white transition-colors">下载</a></li>
             </ul>
           </div>
           <div>
-            <h4 class="font-semibold mb-4">支持</h4>
-            <ul class="space-y-2 text-sm text-white/60">
-              <li><a href="/faq" class="hover:text-white transition-colors">常见问题</a></li>
-              <li><a href="/refund" class="hover:text-white transition-colors">退款政策</a></li>
-              <li><a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">申请退款</a></li>
-              <li><a href={SUPPORT_MAILTO} class="hover:text-white transition-colors">发送邮件</a></li>
+            <h4 class="font-semibold mb-2">支持</h4>
+            <ul class="text-sm text-white/60">
+              <li><a href="/faq" class="footer-link hover:text-white transition-colors">常见问题</a></li>
+              <li><a href="/refund" class="footer-link hover:text-white transition-colors">退款政策</a></li>
+              <li><a href={REFUND_URL} target="_blank" rel="noopener noreferrer" class="footer-link hover:text-white transition-colors">申请退款</a></li>
+              <li><a href={SUPPORT_MAILTO} class="footer-link hover:text-white transition-colors">发送邮件</a></li>
             </ul>
           </div>
-          <div>
-            <h4 class="font-semibold mb-4">联系</h4>
-            <ul class="space-y-2 text-sm text-white/60">
-              <li><a href={SUPPORT_MAILTO} class="hover:text-white transition-colors">邮箱: {SUPPORT_EMAIL}</a></li>
-              <li>在线客服：网页右下角</li>
+          <div class="col-span-2 md:col-span-1">
+            <h4 class="font-semibold mb-2">联系</h4>
+            <ul class="text-sm text-white/60">
+              <li><a href={SUPPORT_MAILTO} class="footer-link hover:text-white transition-colors">邮箱: {SUPPORT_EMAIL}</a></li>
+              <li class="footer-link">在线客服：网页右下角</li>
             </ul>
           </div>
         </div>
@@ -165,6 +222,46 @@ const buildYear = new Date().getFullYear();
       </div>
     </footer>
 
+    <script is:inline>
+      (() => {
+        const toggle = document.getElementById('mobile-menu-toggle');
+        const menu = document.getElementById('mobile-menu');
+        const backdrop = document.getElementById('mobile-menu-backdrop');
+        if (!toggle || !menu || !backdrop) return;
+
+        const isOpen = () => document.body.classList.contains('mobile-menu-open');
+        const focusableItems = () => [...menu.querySelectorAll('a[href], button:not([disabled])')];
+
+        const setMenuState = (open) => {
+          document.body.classList.toggle('mobile-menu-open', open);
+          toggle.setAttribute('aria-expanded', String(open));
+          menu.setAttribute('aria-hidden', String(!open));
+        };
+
+        toggle.addEventListener('click', () => {
+          const open = !isOpen();
+          setMenuState(open);
+          if (open) requestAnimationFrame(() => focusableItems()[0]?.focus({ preventScroll: true }));
+        });
+
+        backdrop.addEventListener('click', () => setMenuState(false));
+        menu.addEventListener('click', (event) => {
+          if (event.target.closest('a')) setMenuState(false);
+        });
+
+        document.addEventListener('keydown', (event) => {
+          if (event.key === 'Escape' && isOpen()) {
+            setMenuState(false);
+            toggle.focus({ preventScroll: true });
+          }
+        });
+
+        const desktopQuery = window.matchMedia('(min-width: 768px)');
+        desktopQuery.addEventListener('change', (event) => {
+          if (event.matches) setMenuState(false);
+        });
+      })();
+    </script>
     <script is:inline>
       (() => {
         const updateCurrentYear = () => {
