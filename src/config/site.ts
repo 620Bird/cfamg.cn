@@ -2,8 +2,9 @@
 // 接口契约见仓库根目录《软件网站对接文档.md》，网站统一用同源相对路径 /v1/...
 
 // 公开软件编号（服务方后台“站点管理 → 关联本站的软件”里给出，不是数据库整数 ID）。
+// 当前后台关联到本站的软件编号是 1002（软件名 CFAMG，verify_mode=card）。
 // 构建时可用环境变量 PUBLIC_SOFTWARE_CODE 覆盖，避免每个环境改代码。
-export const SOFTWARE_CODE = import.meta.env.PUBLIC_SOFTWARE_CODE ?? 'CFAMG';
+export const SOFTWARE_CODE = import.meta.env.PUBLIC_SOFTWARE_CODE ?? '1002';
 
 // 下载路径。站内已有 /download 介绍页，所以文件下载单独走 /get，避免介绍页被 Worker 路由接管。
 // 该路径必须在服务方后台登记（站点下载路径），并为后端 Worker 添加路由：<域名>/get*
@@ -14,8 +15,8 @@ export const DOWNLOAD_PATH = import.meta.env.PUBLIC_DOWNLOAD_PATH ?? '/get';
 // 后端每次开始下载按“同一 IP + 同一软件 10 分钟窗口”计入本站下载统计，前端无需埋点。
 export const DOWNLOAD_URL = `${DOWNLOAD_PATH}?software_code=${encodeURIComponent(SOFTWARE_CODE)}`;
 
-// 后端资料拉不到时（预览地址、本地未起后端）页面展示的兜底版本号。
-export const FALLBACK_VERSION = 'v2.1.0';
+// 后端资料拉不到时（预览地址、本地未起后端）页面展示的兜底版本号，正式环境由 latest_version 覆盖。
+export const FALLBACK_VERSION = 'v5.6.3';
 
 export const PURCHASE_URL = 'https://www.570ka.cn/liebiao/2FFDDD522D3A1CAB';
 

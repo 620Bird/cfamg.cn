@@ -16,7 +16,7 @@
 生成的链接形态：
 
 ```html
-<a href="/get?software_code=CFAMG" class="btn-primary ...">Windows 下载 (.zip)</a>
+<a href="/get?software_code=1002" class="btn-primary ...">Windows 下载 (.zip)</a>
 ```
 
 刻意保持的约束（都来自接口文档，破坏任一条统计就会不准或下载失效）：
@@ -51,7 +51,7 @@
 
 | 变量 | 默认值 | 说明 |
 | --- | --- | --- |
-| `PUBLIC_SOFTWARE_CODE` | `CFAMG` | 服务方给的公开软件编号；换号只改环境变量或 `src/config/site.ts` |
+| `PUBLIC_SOFTWARE_CODE` | `1002` | 后台关联到本站的公开软件编号（软件名 CFAMG）；换号只改环境变量或 `src/config/site.ts` |
 | `PUBLIC_DOWNLOAD_PATH` | `/get` | 后端登记的下载路径；改这里要同步改后台登记与 Worker 路由 |
 | `BACKEND_ORIGIN` | `http://localhost:8787` | 仅本地开发代理用（`wrangler dev` 默认端口），生产不参与 |
 
@@ -76,7 +76,7 @@ cd cfamg && npm run dev                       # 4321，/v1 与 /get 自动代理
 ```bash
 # 任意返回 {"code":200,...,"data":{"latest_version":"9.9.9","active":1}} 的小服务监听 8787
 curl -s -X POST http://localhost:4321/v1/pub/software \
-  -H 'Content-Type: application/json' -d '{"software_code":"CFAMG"}'
+  -H 'Content-Type: application/json' -d '{"software_code":"1002"}'
 ```
 
 页面应显示 `v9.9.9`；把响应改成 `{"code":403,...}` 刷新后按钮应消失、出现停用提示。
@@ -85,10 +85,10 @@ curl -s -X POST http://localhost:4321/v1/pub/software \
 
 ```bash
 # 1) 下载头：应是文件而不是 HTML，且带 Content-Disposition
-curl -sI 'https://www.cfamg.cn/get?software_code=CFAMG' | head -8
+curl -sI 'https://www.cfamg.cn/get?software_code=1002' | head -8
 
 # 2) 断点续传：应返回 206
-curl -sI -H 'Range: bytes=0-1023' 'https://www.cfamg.cn/get?software_code=CFAMG' | head -3
+curl -sI -H 'Range: bytes=0-1023' 'https://www.cfamg.cn/get?software_code=1002' | head -3
 
 # 3) 错误路径：应为纯文本「软件不存在」/「暂无可下载的文件」
 curl -s 'https://www.cfamg.cn/get?software_code=nope'
