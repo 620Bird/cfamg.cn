@@ -8,7 +8,7 @@ const downloadPath = process.env.PUBLIC_DOWNLOAD_PATH ?? '/get';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://cfamg.cn',
+  site: 'https://www.cfamg.cn',
   vite: {
     css: {
       postcss: './postcss.config.cjs',

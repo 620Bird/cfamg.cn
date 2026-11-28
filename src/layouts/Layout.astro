@@ -23,7 +23,7 @@ const {
   imageHeight = 900,
 } = Astro.props;
 
-const siteURL = Astro.site ?? new URL('https://cfamg.cn');
+const siteURL = Astro.site ?? new URL('https://www.cfamg.cn');
 const canonicalURL = new URL(Astro.url.pathname, siteURL);
 const ogImageURL = new URL(image, siteURL);
 const imageType = image.endsWith('.webp') ? 'image/webp' : image.endsWith('.png') ? 'image/png' : 'image/jpeg';

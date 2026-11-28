@@ -41,11 +41,11 @@
 按这个顺序做，避免上线后按钮 404：
 
 1. **上传当前版本文件**：后台软件详情上传 ZIP，文件名由后台上传时决定（前端不再写死 `CrossFireAMG.zip`）。没有文件时 `/get` 返回 404「暂无可下载的文件」。
-2. **登记站点与下载路径**：「站点管理」登记 `cfamg.cn` 和 `www.cfamg.cn`（两个域名分别登记），关联本站软件，下载路径填 `/get`。
-3. **加 Worker 路由**：后端 Worker 添加 `cfamg.cn/get*` 与 `www.cfamg.cn/get*`（每个域名一条）。这一步没做的话，`/get` 会落到 Pages 返回 404 页面。
+2. **登记站点与下载路径**：「站点管理」登记 `www.cfamg.cn`，关联本站软件，下载路径填 `/get`。
+3. **加 Worker 路由**：后端 Worker 添加 `www.cfamg.cn/get*`。这一步没做的话，`/get` 会落到 Pages 返回 404 页面。
 4. **启用站点与软件**：站点停用时 `/v1` 与 `/get` 都返回 403「站点已停用」。
 
-> 如果更想沿用文档默认路径，把 `DOWNLOAD_PATH` 改成 `/download`、在后台把下载路径登记为 `/download`、路由加 `cfamg.cn/download*` 即可。代价是下载介绍页从此也要经过 Worker，后端故障时页面一起挂，所以默认没这么选。
+> 如果更想沿用文档默认路径，把 `DOWNLOAD_PATH` 改成 `/download`、在后台把下载路径登记为 `/download`、路由加 `www.cfamg.cn/download*` 即可。代价是下载介绍页从此也要经过 Worker，后端故障时页面一起挂，所以默认没这么选。
 
 ## 3. 配置项
 
@@ -85,16 +85,16 @@ curl -s -X POST http://localhost:4321/v1/pub/software \
 
 ```bash
 # 1) 下载头：应是文件而不是 HTML，且带 Content-Disposition
-curl -sI 'https://cfamg.cn/get?software_code=CFAMG' | head -8
+curl -sI 'https://www.cfamg.cn/get?software_code=CFAMG' | head -8
 
 # 2) 断点续传：应返回 206
-curl -sI -H 'Range: bytes=0-1023' 'https://cfamg.cn/get?software_code=CFAMG' | head -3
+curl -sI -H 'Range: bytes=0-1023' 'https://www.cfamg.cn/get?software_code=CFAMG' | head -3
 
 # 3) 错误路径：应为纯文本「软件不存在」/「暂无可下载的文件」
-curl -s 'https://cfamg.cn/get?software_code=nope'
+curl -s 'https://www.cfamg.cn/get?software_code=nope'
 
 # 4) 介绍页仍由 Pages 提供：应是 HTML
-curl -sI 'https://cfamg.cn/download/' | head -3
+curl -sI 'https://www.cfamg.cn/download/' | head -3
 ```
 
 - 用真实浏览器点一次按钮，后台下载统计应 +1；10 分钟内同一 IP 再点不重复计。
