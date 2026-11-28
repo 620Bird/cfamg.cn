@@ -1,3 +1,22 @@
+// 站点与 ToririSoft 后端的对接配置。
+// 接口契约见仓库根目录《软件网站对接文档.md》，网站统一用同源相对路径 /v1/...
+
+// 公开软件编号（服务方后台“站点管理 → 关联本站的软件”里给出，不是数据库整数 ID）。
+// 构建时可用环境变量 PUBLIC_SOFTWARE_CODE 覆盖，避免每个环境改代码。
+export const SOFTWARE_CODE = import.meta.env.PUBLIC_SOFTWARE_CODE ?? 'CFAMG';
+
+// 下载路径。站内已有 /download 介绍页，所以文件下载单独走 /get，避免介绍页被 Worker 路由接管。
+// 该路径必须在服务方后台登记（站点下载路径），并为后端 Worker 添加路由：<域名>/get*
+// 若想改成文档默认的 /download，只需把这里换成 '/download'（介绍页仍由 Pages 兜底）。
+export const DOWNLOAD_PATH = import.meta.env.PUBLIC_DOWNLOAD_PATH ?? '/get';
+
+// 下载是普通同源链接，不调用接口、不加跳转页、不加额外参数。
+// 后端每次开始下载按“同一 IP + 同一软件 10 分钟窗口”计入本站下载统计，前端无需埋点。
+export const DOWNLOAD_URL = `${DOWNLOAD_PATH}?software_code=${encodeURIComponent(SOFTWARE_CODE)}`;
+
+// 后端资料拉不到时（预览地址、本地未起后端）页面展示的兜底版本号。
+export const FALLBACK_VERSION = 'v2.1.0';
+
 export const PURCHASE_URL = 'https://www.570ka.cn/liebiao/2FFDDD522D3A1CAB';
 
 export const PLAN_URLS = {
@@ -7,7 +26,6 @@ export const PLAN_URLS = {
   year: 'https://www.570ka.cn/details/CD4057BC',
 } as const;
 
-export const DOWNLOAD_URL = 'https://cfsoft.cdn.bcebos.com/CrossFireAMG.zip';
 export const REFUND_URL = 'https://www.570ka.cn/complaint';
 export const SUPPORT_EMAIL = 'support@cfamg.cn';
 export const SUPPORT_MAILTO = `mailto:${SUPPORT_EMAIL}`;

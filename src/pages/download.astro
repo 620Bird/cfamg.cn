@@ -1,14 +1,7 @@
 ---
 import Layout from '../layouts/Layout.astro';
 import EditorialImage from '../components/EditorialImage.astro';
-import { DOWNLOAD_URL, PURCHASE_URL } from '../config/site';
-
-const buildDate = new Intl.DateTimeFormat('sv-SE', {
-  timeZone: 'Asia/Shanghai',
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-}).format(new Date());
+import { DOWNLOAD_URL, FALLBACK_VERSION, PURCHASE_URL, SOFTWARE_CODE } from '../config/site';
 ---
 
 <Layout
@@ -63,22 +56,33 @@ const buildDate = new Intl.DateTimeFormat('sv-SE', {
   <!-- 下载区域 -->
   <section class="py-12 px-6">
     <div class="max-w-4xl mx-auto">
-      <div class="card text-center p-12">
+      <div class="card text-center p-12" data-download-card data-software-code={SOFTWARE_CODE}>
         <div class="mb-6">
           <svg class="w-20 h-20 mx-auto text-[#d4ff00]" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
           </svg>
         </div>
-        <h2 class="text-3xl font-bold mb-4">CF辅助工具 v2.1.0</h2>
+        <h2 class="text-3xl font-bold mb-4">
+          CF辅助工具 <span data-download-version>{FALLBACK_VERSION}</span>
+        </h2>
         <p class="text-white/60 mb-8">
-          最新稳定版 · 更新时间：<time id="download-updated" datetime={buildDate}>{buildDate}</time>
+          最新稳定版 · 本站直链下载 · 支持断点续传
         </p>
 
         <div class="flex justify-center mb-8">
-          <a href={DOWNLOAD_URL} download="CrossFireAMG.zip" rel="noopener" class="btn-primary text-lg px-12">
+          <a
+            href={DOWNLOAD_URL}
+            class="btn-primary text-lg px-12"
+            data-download-cta
+          >
             Windows 下载 (.zip)
           </a>
         </div>
+
+        <p
+          data-download-notice
+          class="mx-auto mb-6 hidden max-w-md rounded-2xl border border-[#d4ff00]/30 bg-[#d4ff00]/10 px-4 py-3 text-sm text-[#d4ff00]"
+        ></p>
 
         <div class="text-sm text-white/40">
           <p class="mb-2">支持系统：Windows 7 / 8 / 10 / 11 (64位)</p>
@@ -258,7 +262,7 @@ const buildDate = new Intl.DateTimeFormat('sv-SE', {
         <details class="card">
           <summary class="font-semibold cursor-pointer text-lg">下载速度慢怎么办？</summary>
           <p class="mt-4 text-white/60">
-            我们的下载服务器位于国内，正常情况下下载速度很快。如果遇到下载慢的情况，可以尝试更换网络或联系客服获取备用下载链接。
+            下载走本站域名直链，支持断点续传和多线程下载工具。速度偏慢时先换网络重试，仍无改善可联系网页右下角在线客服获取备用下载方式。
           </p>
         </details>
 
@@ -315,23 +319,59 @@ const buildDate = new Intl.DateTimeFormat('sv-SE', {
   </section>
 
   <script is:inline>
-    const updateDownloadDate = () => {
-      const date = new Intl.DateTimeFormat('sv-SE', {
-        timeZone: 'Asia/Shanghai',
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-      }).format(new Date());
-      const target = document.getElementById('download-updated');
+    // 下载入口始终是同源普通链接：/get?software_code=...
+    // 后端在每次开始下载时计入本站下载统计（同 IP 同软件 10 分钟只计一次），
+    // 前端不埋点、不加跳转页、不加 download 属性。
+    // 这段脚本只做两件可选增强：用后端 pub/software 校正版本号、软件停用时收起下载入口。
+    (() => {
+      const card = document.querySelector('[data-download-card]');
+      if (!card) return;
 
-      if (target) {
-        target.textContent = date;
-        target.setAttribute('datetime', date);
-      }
-    };
+      const softwareCode = card.getAttribute('data-software-code') || '';
+      const versionEl = card.querySelector('[data-download-version]');
+      const cta = card.querySelector('[data-download-cta]');
+      const notice = card.querySelector('[data-download-notice]');
 
-    updateDownloadDate();
-    window.setInterval(updateDownloadDate, 60_000);
-    document.addEventListener('visibilitychange', updateDownloadDate);
+      const hideDownload = (text) => {
+        if (cta) cta.classList.add('hidden');
+        if (!notice) return;
+        notice.textContent = text;
+        notice.classList.remove('hidden');
+      };
+
+      const applyVersion = (raw) => {
+        if (!versionEl || typeof raw !== 'string') return;
+        const version = raw.trim().replace(/^v/i, '');
+        if (version) versionEl.textContent = 'v' + version;
+      };
+
+      if (!softwareCode) return;
+
+      fetch('/v1/pub/software', {
+        method: 'POST',
+        credentials: 'omit',
+        referrerPolicy: 'no-referrer',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ software_code: softwareCode }),
+      })
+        .then((response) => response.json().catch(() => null))
+        .then((payload) => {
+          // 预览地址（*.pages.dev）或缺少 Worker 路由时拿到的不是 JSON，保留静态下载入口。
+          if (!payload || typeof payload !== 'object') return;
+
+          if (payload.code === 200 && payload.data && typeof payload.data === 'object') {
+            applyVersion(payload.data.latest_version);
+            if (payload.data.active === 0) {
+              hideDownload('当前版本暂停下载，请联系客服确认。');
+            }
+            return;
+          }
+
+          if (payload.code === 403 || payload.code === 404) {
+            hideDownload('当前暂不提供下载，请联系客服确认。');
+          }
+        })
+        .catch(() => {});
+    })();
   </script>
 </Layout>
