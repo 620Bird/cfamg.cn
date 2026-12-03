@@ -13,7 +13,8 @@ export const DOWNLOAD_PATH = import.meta.env.PUBLIC_DOWNLOAD_PATH ?? '/get';
 
 // 下载是普通同源链接，不调用接口、不加跳转页、不加额外参数。
 // 后端每次开始下载按“同一 IP + 同一软件 10 分钟窗口”计入本站下载统计，前端无需埋点。
-export const DOWNLOAD_URL = `${DOWNLOAD_PATH}?software_code=${encodeURIComponent(SOFTWARE_CODE)}`;
+// 下载走 <路径>/latest：地址里不出现软件编号，Worker 按站点取当前版本。
+export const DOWNLOAD_URL = `${DOWNLOAD_PATH}/latest`;
 
 // 后端资料拉不到时（预览地址、本地未起后端）页面展示的兜底版本号，正式环境由 latest_version 覆盖。
 export const FALLBACK_VERSION = 'v5.6.3';
